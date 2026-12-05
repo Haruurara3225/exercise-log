@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>美姿勢エクササイズ記録＆日報・週報</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Zen Maru Gothic & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              50: '#F4F7F5',
+              100: '#E3EBE6',
+              200: '#C7D8CE',
+              300: '#A1BEB0',
+              400: '#789E8C',
+              500: '#58816E',
+              600: '#446757',
+              700: '#375347',
+              800: '#2E433A',
+              900: '#263831',
+            },
+            ivory: {
+              50: '#FDFCFA',
+              100: '#F9F6F0',
+　　　　200: '#F1EBE0',
+              300: '#E5DCCB',
+            },
+            terracotta: {
+              400: '#D98A6C',
+              500: '#C87151',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans JP"', 'sans-serif'],
+            round: ['"Zen Maru Gothic"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F9F6F0;
+      color: #2E433A;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1EBE0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C7D8CE;
+      border-radius: 9999px;
+    }
+    .safe-pb {
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+    }
+    .nav-safe-pb {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sage-200 selection:text-sage-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-ivory-50/95 backdrop-blur-md border-b border-ivory-300 shadow-xs">
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-2xl bg-sage-500 text-white flex items-center justify-center shadow-sm">
+          <!-- Leaf / Sparkle SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-round font-bold text-base sm:text-lg text-sage-800 leading-tight">美姿勢エクササイズ記録</h1>
+          <p class="text-[11px] text-sage-500">毎日の小さな変化を積み重ねよう</p>
+        </div>
+      </div>
+      <div id="header-streak-badge" class="bg-sage-100 text-sage-700 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 border border-sage-200">
+        <span>記録日数:</span>
+        <span id="total-recorded-days" class="text-sage-800 text-sm">0</span>
+        <span>日</span>
+      </div>
+
+   </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-2xl w-full mx-auto px-4 pt-4 safe-pb">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: 今日の記録・日報                    -->
+    <!-- ========================================== -->
+    <section id="tab-daily" class="space-y-4 animate-fade-in">
+
+      <!-- Date Selector Card -->
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-ivory-300">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" onclick="changeDate(-1)" class="p-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 active:scale-95 text-sage-700 transition" aria-label="前日">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+
+          <div class="flex-1 flex flex-col items-center justify-center relative">
+            <div class="flex items-center gap-2">
+              <input type="date" id="daily-date-picker" onchange="onDatePickerChange(this.value)" class="font-round font-bold text-lg text-sage-800 bg-transparent border-none focus:outline-none cursor-pointer text-center" />
+              <span id="daily-weekday-label" class="text-sm font-bold text-sage-600 bg-sage-100 px-2 py-0.5 rounded-lg"></span>
+            </div>
+            <div class="flex items-center gap-2 mt-1">
+              <span id="daily-record-status" class="text-[11px] font-medium text-sage-500"></span>
+              <button type="button" id="btn-go-today" onclick="goToToday()" class="hidden text-[11px] font-bold text-terracotta-500 underline px-1.5 py-0.5">今日へ戻る</button>
+            </div>
+          </div>
+
+          <button type="button" onclick="changeDate(1)" class="p-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 active:scale-95 text-sage-700 transition" aria-label="翌日">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+        </div>
+      </div>
+
+      <!-- Month Selector & Goal Banner -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2 overflow-x-auto pb-1" id="daily-month-tabs">
+          <!-- Month pills rendered by JS -->
+        </div>
+
+        <!-- Month Goal Collapsible Banner -->
+        <div id="month-goal-banner" class="bg-sage-50 border border-sage-200 rounded-2xl p-3 text-xs text-sage-800">
+          <button type="button" onclick="toggleGoalBanner()" class="w-full flex items-center justify-between font-bold text-sage-700">
+            <span class="flex items-center gap-1.5">
+              <span>🎯</span>
+              <span id="month-goal-title">1ヶ月目の目標</span>
+            </span>
+            <svg id="month-goal-chevron" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <ul id="month-goal-list" class="mt-2 space-y-1 pl-4 list-disc text-sage-700 leading-relaxed">
+            <!-- Goals rendered by JS -->
+          </ul>
+        </div>
+      </div>
+
+      <!-- Checked Summary Pill -->
+      <div class="flex items-center justify-between bg-white px-4 py-2.5 rounded-2xl border border-ivory-300 shadow-2xs">
+        <span class="text-xs font-bold text-sage-700">この日にチェックした種目</span>
+   <div class="flex items-center gap-2">
+          <span class="font-round font-bold text-base text-sage-600"><span id="daily-checked-count">0</span> 件</span>
+          <button type="button" onclick="clearTodayChecks()" class="text-[11px] text-gray-400 hover:text-red-500 underline ml-1">クリア</button>
+        </div>
+      </div>
+
+      <!-- Exercise Steps Accordion List -->
+      <div id="daily-steps-container" class="space-y-3">
+        <!-- Steps & Exercises rendered by JS -->
+      </div>
+
+      <!-- Reflection & Questions Input Card -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-ivory-300 space-y-4">
+        <div class="flex items-center justify-between border-b border-ivory-200 pb-2">
+          <h2 class="font-round font-bold text-base text-sage-800 flex items-center gap-1.5">
+            <span>✍️</span>
+            <span>身体の変化・日報メモ</span>
+          </h2>
+          <span class="text-[11px] text-sage-500 bg-sage-50 px-2 py-0.5 rounded-full">自動保存中</span>
+        </div>
+
+        <div>
+          <label for="daily-changes-input" class="block text-xs font-bold text-sage-700 mb-1.5">
+            感じた身体の変化・気づき
+          </label>
+          <textarea id="daily-changes-input" rows="3" oninput="saveDailyText()" placeholder="例：肩甲骨まわりがポカポカして呼吸がしやすくなった。壁立ちをすると腰の反りに気づけた！" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 p-3 text-sm text-sage-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white transition"></textarea>
+        </div>
+
+        <div>
+          <label for="daily-questions-input" class="block text-xs font-bold text-sage-700 mb-1.5">
+            疑問・質問したいこと（任意）
+          </label>
+          <textarea id="daily-questions-input" rows="2" oninput="saveDailyText()" placeholder="例：ダウンドッグのとき踵が浮いてしまいますが、膝は少し曲げても大丈夫ですか？" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 p-3 text-sm text-sage-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white transition"></textarea>
+        </div>
+      </div>
+
+      <!-- Daily Report Preview & Copy Action -->
+      <div class="bg-sage-50 rounded-2xl p-4 border border-sage-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-sage-800">📋 投稿用「日報」プレビュー</span>
+          <button type="button" onclick="copyDailyReport()" class="bg-sage-600 hover:bg-sage-700 active:scale-95 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>日報をコピー</span>
+          </button>
+        </div>
+        <pre id="daily-report-preview" class="bg-white rounded-xl p-3 text-xs text-sage-800 whitespace-pre-wrap font-sans border border-sage-200 leading-relaxed select-all"></pre>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 2: 週報作成                            -->
+    <!-- ========================================== -->
+    <section id="tab-weekly" class="hidden space-y-4 animate-fade-in">
+
+      <!-- Period Selector -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-ivory-300 space-y-3">        <div class="flex items-center justify-between">
+          <h2 class="font-round font-bold text-base text-sage-800 flex items-center gap-1.5">
+            <span>📅</span>
+            <span>集計期間を選択</span>
+          </h2>
+          <button type="button" onclick="resetWeeklyRangeToLast7Days()" class="text-xs font-bold text-sage-600 bg-sage-100 hover:bg-sage-200 px-2.5 py-1 rounded-lg transition">直近7日間に戻す</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold text-sage-600 mb-1">開始日</label>
+            <input type="date" id="weekly-start-date" onchange="updateWeeklySummary()" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 px-3 py-2 text-sm font-bold text-sage-800 focus:outline-none focus:ring-2 focus:ring-sage-400" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-sage-600 mb-1">終了日</label>
+            <input type="date" id="weekly-end-date" onchange="updateWeeklySummary()" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 px-3 py-2 text-sm font-bold text-sage-800 focus:outline-none focus:ring-2 focus:ring-sage-400" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Auto-aggregated Summary Reference Box -->
+      <div class="bg-sage-50 rounded-2xl p-4 border border-sage-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-round font-bold text-sm text-sage-800">✨ この期間の記録まとめ（参考）</h3>
+          <span id="weekly-active-days-badge" class="text-xs font-bold bg-white text-sage-700 px-2.5 py-0.5 rounded-full border border-sage-200">実施 0日</span>
+        </div>
+
+        <!-- Exercise Ranking / List -->
+        <div class="bg-white rounded-xl p-3 border border-sage-100 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sage-700">実施したエクササイズ</span>
+            <button type="button" onclick="insertExercisesToWeekly()" class="text-[11px] font-bold text-sage-600 bg-sage-100 hover:bg-sage-200 px-2.5 py-1 rounded-lg transition">
+              ＋ ❸できたことに引用
+            </button>
+          </div>
+          <div id="weekly-exercise-summary" class="text-xs text-sage-700 space-y-1 max-h-36 overflow-y-auto">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Daily Changes List -->
+        <div class="bg-white rounded-xl p-3 border border-sage-100 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sage-700">日々の身体の変化メモ</span>
+            <button type="button" onclick="insertChangesToWeekly()" class="text-[11px] font-bold text-sage-600 bg-sage-100 hover:bg-sage-200 px-2.5 py-1 rounded-lg transition">
+              ＋ ❹変化・気づきに引用
+            </button>
+          </div>
+          <div id="weekly-changes-summary" class="text-xs text-sage-700 space-y-1.5 max-h-40 overflow-y-auto">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Report Form -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-ivory-300 space-y-4">
+        <div class="flex items-center justify-between border-b border-ivory-200 pb-2">
+          <h2 class="font-round font-bold text-base text-sage-800">📝 週報テンプレート入力</h2>
+          <span class="text-[11px] text-sage-500">❶❷は次回も引き継がれます</span>
+        </div>
+
+        <!-- 1. 6ヶ月後の目標 -->
+        <div>
+          <label for="weekly-goal-6m" class="block text-xs font-bold text-sage-800 mb-1">
+            ❶ 6ヶ月後の目標
+          </label>
+          <textarea id="weekly-goal-6m" rows="2" oninput="saveWeeklyData()" placeholder="例：猫背と巻き肩を改善して、好きな服を自信を持って着こなせる姿勢になる！" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 p-3 text-sm text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white"></textarea>
+        </div>
+
+        <!-- 2. 今月の目標 -->
+        <div>
+          <label for="weekly-goal-month" class="block text-xs font-bold text-sage-800 mb-0.5">
+            ❷ 今月の目標
+          </label>
+          <p class="text-[11px] text-sage-500 mb-1">（できるだけ達成/未達成がわかる形で記載）</p>
+          <textarea id="weekly-goal-month" rows="2" oninput="saveWeeklyData()" placeholder="例：毎日1つ以上隙間トレーニングを実践する（週5日以上達成！）" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 p-3 text-sm text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white"></textarea>
+        </div>
+
+        <!-- 3. 今週できたこと -->
+        <div>
+          <label for="weekly-done" class="block text-xs font-bold text-sage-800 mb-0.5">
+
+0.5">
+            ❸ 今週できたこと
+          </label>
+          <p class="text-[11px] text-sage-500 mb-1">（エクササイズ以外もOK）</p>
+          <textarea id="weekly-done" rows="4" oninput="saveWeeklyData()" placeholder="・串団子と骨盤コロコロを毎日続けられた&#10;・デスクワーク中に気づいたら姿勢を正せた" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 p-3 text-sm text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white"></textarea>
+        </div>
+
+        <!-- 4. 今週の変化・気づき -->
+        <div>
+          <label for="weekly-changes" class="block text-xs font-bold text-sage-800 mb-0.5">
+            ❹ 今週の変化・気づき
+          </label>
+          <p class="text-[11px] text-sage-500 mb-1">（体調、体型、マインド、なんでもOK）</p>
+          <textarea id="weekly-changes" rows="4" oninput="saveWeeklyData()" placeholder="・夕方になっても肩こりが前より楽になった&#10;・少しの時間でも自分の身体に向き合うと気分がスッキリする" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 p-3 text-sm text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white"></textarea>
+        </div>
+
+        <!-- 5. 最後に、自分に最高の褒め言葉を！ -->
+        <div>
+          <label for="weekly-praise" class="block text-xs font-bold text-sage-800 mb-1">
+            ❺ 最後に、自分に最高の褒め言葉を！
+          </label>
+          <textarea id="weekly-praise" rows="2" oninput="saveWeeklyData()" placeholder="忙しい中でも自分のために時間を作って本当にえらい！この調子で楽しもう！" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 p-3 text-sm text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white"></textarea>
+        </div>
+      </div>
+
+      <!-- Weekly Report Preview & Copy -->
+      <div class="bg-sage-50 rounded-2xl p-4 border border-sage-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-sage-800">📋 投稿用「週報」プレビュー</span>
+          <button type="button" onclick="copyWeeklyReport()" class="bg-terracotta-500 hover:bg-terracotta-400 active:scale-95 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>週報をコピー</span>
+          </button>
+        </div>
+        <pre id="weekly-report-preview" class="bg-white rounded-xl p-3 text-xs text-sage-800 whitespace-pre-wrap font-sans border border-sage-200 leading-relaxed select-all"></pre>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: 振り返り履歴                        -->
+    <!-- ========================================== -->
+    <section id="tab-history" class="hidden space-y-4 animate-fade-in">
+
+      <!-- Calendar Card -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-ivory-300">
+        <div class="flex items-center justify-between mb-3">
+          <button type="button" onclick="changeHistoryMonth(-1)" class="p-2 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-sage-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <h2 id="history-month-title" class="font-round font-bold text-base text-sage-800">2026年 12月</h2>
+          <button type="button" onclick="changeHistoryMonth(1)" class="p-2 rounded-xl bg-ivory-100 hover:bg-ivory-200 text-sage-700">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+
+        <!-- Day of week headers -->
+        <div class="grid grid-cols-7 text-center text-[11px] font-bold text-sage-500 mb-1.5">
+          <div class="text-terracotta-500">日</div>
+          <div>月</div>
+          <div>火</div>
+          <div>水</div>
+          <div>木</div>
+          <div>金</div>
+          <div class="text-sage-600">土</div>
+        </div>
+
+        <!-- Calendar Grid -->
+        <div id="history-calendar-grid" class="grid grid-cols-7 gap-1 text-center">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t border-ivory-200 flex items-center justify-center gap-4 text-[11px] text-sage-600">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sage-500 inline-block"></span>エクササイズ実施</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-terracotta-400 inline-block"></span>変化メモあり</span>
+        </div>
+      </div>
+
+      <!-- Timeline List for Selected Month -->
+      <div class="space-y-2.5">
+        <h3 class="font-round font-bold text-sm text-sage-800 px-1">📖 この月の記録一覧（タップで編集）</h3>
+        <div id="history-timeline-list" class="space-y-2.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: メニュー編集・設定                  -->
+    <!-- ========================================== -->
+    <section id="tab-settings" class="hidden space-y-5 animate-fade-in">
+
+      <!-- Month Management Header -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-ivory-300 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-round font-bold text-base text-sage-800">📚 講座メニューの追加・編集</h2>
+
+            <p class="text-xs text-sage-500 mt-0.5">3ヶ月目以降の追加や種目のカスタマイズができます</p>
+          </div>
+          <button type="button" onclick="openAddMonthModal()" class="bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs flex items-center gap-1">
+            <span>＋ 月を追加</span>
+          </button>
+        </div>
+
+        <!-- Month Selector in Settings -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1" id="settings-month-tabs">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Edit Month Goals -->
+        <div class="bg-ivory-50 rounded-xl p-3 border border-ivory-300 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-sage-700">🎯 この月の目標リスト</span>
+            <button type="button" onclick="addGoalToSelectedMonth()" class="text-[11px] font-bold text-sage-600 bg-white border border-sage-200 px-2 py-0.5 rounded-lg">＋ 目標を追加</button>
+          </div>
+          <div id="settings-goals-list" class="space-y-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Steps & Items Editor -->
+        <div id="settings-steps-editor" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+
+        <button type="button" onclick="addStepToSelectedMonth()" class="w-full py-2.5 rounded-xl border-2 border-dashed border-sage-300 text-sage-600 hover:bg-sage-50 font-bold text-xs transition">
+          ＋ 新しいSTEPブロックを追加
+        </button>
+      </div>
+
+      <!-- Data Backup & Restore -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-ivory-300 space-y-3">
+        <h2 class="font-round font-bold text-base text-sage-800">💾 データのバックアップ・復元</h2>
+        <p class="text-xs text-sage-600 leading-relaxed">
+          記録データはすべてお使いのスマホ・ブラウザ内に自動保存されています。機種変更時や万が一の備えに、JSONファイルとして書き出し・読み込みが可能です。
+        </p>
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="exportBackupJSON()" class="bg-sage-100 hover:bg-sage-200 text-sage-800 font-bold text-xs py-3 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <span>📤</span>
+            <span>バックアップ保存</span>
+          </button>
+          <label class="bg-ivory-100 hover:bg-ivory-200 text-sage-800 font-bold text-xs py-3 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition border border-ivory-300">
+            <span>📥</span>
+            <span>データ復元</span>
+            <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-ivory-300 nav-safe-pb shadow-lg">
+    <div class="max-w-2xl mx-auto grid grid-cols-4 h-16">
+      <button type="button" onclick="switchTab('daily')" id="nav-daily" class="flex flex-col items-center justify-center gap-1 text-sage-600 font-bold transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span class="text-[11px]">今日の記録</span>
+      </button>
+
+      <button type="button" onclick="switchTab('weekly')" id="nav-weekly" class="flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        <span class="text-[11px]">週報作成</span>
+      </button>
+
+      <button type="button" onclick="switchTab('history')" id="nav-history" class="flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span class="text-[11px]">振り返り</span>
+      </button>
+
+      <button type="button" onclick="switchTab('settings')" id="nav-settings" class="flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span class="text-[11px]">メニュー編集</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Custom Modal (Prompt / Input Dialog without window.prompt/alert) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-ivory-300 space-y-4 animate-fade-in">
+      <h3 id="modal-title" class="font-round font-bold text-base text-sage-800">タイトル</h3>
+      <p id="modal-desc" class="text-xs text-sage-600 hidden"></p>
+      <div id="modal-body" class="space-y-3">
+        <!-- Dynamic inputs -->
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-gray-500 hover:bg-gray-100">キャンセル</button>
+        <button type="button" id="modal-confirm-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-sage-600 hover:bg-sage-700 text-white shadow-xs">保存する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+    <div class="bg-sage-800 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+      <span>✅</span>
+      <span id="toast-message">コピーしました！</span>
+    </div>
+  </div>
+
+  <!-- Hidden textarea for safe clipboard copy -->
+  <textarea id="clipboard-helper" class="fixed -top-96 left-0 opacity-0 pointer-events-none" aria-hidden="true"></textarea>
+
+  <script>
+    // ==========================================
+    // 1. INITIAL DEFAULT DATA (1ヶ月目・2ヶ月目)
+    // ==========================================
+    const STORAGE_KEY = 'posture_exercise_app_v1';
+
+    const DEFAULT_CURRICULUM = [
+      {
+        id: 'month-1',
+        title: '1ヶ月目',
+        goals: [
+          '講座の使い方に慣れる',
+          'エクササイズの時間を見つける',
+          '日常で悪い姿勢に気づき、修正する',
+          '小さな変化に気づく'
+        ],
+        steps: [
+          {
+            id: 'step-1-1',
+            title: 'STEP1-1',
+            works: [
+              { id: 'w-1-1-1', name: '1ヶ月目の進め方' },
+              { id: 'w-1-1-2', name: '【ワーク】理想の未来を叶える考え方' },
+              { id: 'w-1-1-3', name: '基本の座り方／骨盤と肩甲骨' }
+            ],
+            gaps: [
+              { id: 'g-1-1-1', name: '串団子' },
+              { id: 'g-1-1-2', name: '骨盤コロコロ' },
+              { id: 'g-1-1-3', name: '後ろ握手' }
+            ]
+          },
+          {
+            id: 'step-1-2',
+            title: 'STEP1-2',
+            works: [
+              { id: 'w-1-2-1', name: '【ワーク】未来につながる時間の使い方' },
+              { id: 'w-1-2-2', name: '背骨ワーク（フォームローラー）' },
+              { id: 'w-1-2-3', name: '脇下スイッチ（フォームローラー）' }
+            ],
+            gaps: [
+              { id: 'g-1-2-1', name: '壁のび' },
+              { id: 'g-1-2-2', name: 'お尻ストレッチ' }
+            ]
+          },
+          {
+            id: 'step-1-3',
+            title: 'STEP1-3',
+            works: [
+              { id: 'w-1-3-1', name: '美姿勢は背骨から' },
+              { id: 'w-1-3-2', name: '基本ストレッチ（背骨：猫のばし・捻りのポーズ）' },
+              { id: 'w-1-3-3', name: '基本ワーク（キャット&カウ・ペルビックカール・飛行機ビューン）' }
+            ],
+            gaps: [
+              { id: 'g-1-3-1', name: '首のストレッチ' },
+              { id: 'g-1-3-2', name: '立ち重心' },
+              { id: 'g-1-3-3', name: '美姿勢のスイッチ' }
+            ]
+          },
+          {
+            id: 'step-1-4',
+            title: 'STEP1-4',
+            works: [
+              { id: 'w-1-4-1', name: '3つの穴で姿勢美人' },
+              { id: 'w-1-4-2', name: '腹呼吸にチャレンジ' },
+              { id: 'w-1-4-3', name: '3つの穴締め（おさらい）' }
+            ],
+            gaps: [
+              { id: 'g-1-4-1', name: 'お腹のチャック' },
+              { id: 'g-1-4-2', name: '胸の背骨伸ばし' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'month-2',
+        title: '2ヶ月目',
+        goals: [
+          '猫背改善の習慣を定着させる',
+          '肩甲骨と骨盤の連動を意識する'
+        ],
+        steps: [
+          {
+            id: 'step-2-1',
+            title: 'STEP2-1',
+            works: [
+              { id: 'w-2-1-1', name: '2ヶ月目の進め方' },
+              { id: 'w-2-1-2', name: '腕ほぐし（フォームローラー）' }
+            ],
+            gaps: [
+              { id: 'g-2-1-1', name: '前胸ストレッチ（壁ver）' },
+              { id: 'g-2-1-2', name: 'ダウンドッグ' },
+              { id: 'g-2-1-3', name: '腸腰筋トレ' }
+            ]
+          },
+          {
+            id: 'step-2-2',
+            title: 'STEP2-2',
+            works: [
+              { id: 'w-2-2-1', name: '目指せ美姿勢！脱猫背習慣' },
+              { id: 'w-2-2-2', name: '肩甲骨を動かす' }
+            ],
+            gaps: [
+              { id: 'g-2-2-1', name: '姿勢修正ワーク1（①肩の上げ下げ・②頷き運動・③腕の骨をくるくる外へ）' }
+            ]
+          },
+          {
+            id: 'step-2-3',
+            title: 'STEP2-3',
+            works: [
+              { id: 'w-2-3-1', name: '知識動画' }
+            ],
+            gaps: [
+              { id: 'g-2-3-1', name: '姿勢修正ワーク2（①へそよせ・②骨盤前後傾・③壁のび）' }
+            ]
+          },
+          {
+            id: 'step-2-4',
+            title: 'STEP2-4',
+            works: [],
+            gaps: [
+              { id: 'g-2-4-1', name: '姿勢修正ワーク3（①背骨キープで手を上げ下ろし・②壁立ちの確認）' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 2. APPLICATION STATE
+    // ==========================================
+    let appState = {
+      curriculum: [],
+      dailyLogs: {}, // { 'YYYY-MM-DD': { checkedIds: [], changes: '', questions: '' } }
+      weeklyData: {
+        goal6m: '',
+        goalMonth: '',
+        done: '',
+        changes: '',
+        praise: ''
+      }
+    };
+
+    // UI Transient State
+    let currentTab = 'daily';
+    let selectedDate = getTodayStr();
+    let selectedDailyMonthId = 'month-1';
+    let selectedSettingsMonthId = 'month-1';
+    let openStepIds = new Set(['step-1-1', 'step-1-2', 'step-1-3', 'step-1-4', 'step-2-1', 'step-2-2', 'step-2-3', 'step-2-4']);
+    let goalBannerOpen = true;
+    let historyYear = new Date().getFullYear();
+    let historyMonth = new Date().getMonth(); // 0-indexed
+
+    // ==========================================
+    // 3. UTILITIES & STORAGE
+    // ==========================================
+    function getTodayStr() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDateWithWeekday(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      const weekdays = ['日', '月', '火', '水', '木', '金', '土'];
+      const w = weekdays[dateObj.getDay()];
+      return {
+        slash: `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}`,
+        weekday: w
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState.curriculum = Array.isArray(parsed.curriculum) && parsed.curriculum.length > 0
+            ? parsed.curriculum
+            : JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
+          appState.dailyLogs = parsed.dailyLogs || {};
+          appState.weeklyData = {
+            goal6m: parsed.weeklyData?.goal6m || '',
+            goalMonth: parsed.weeklyData?.goalMonth || '',
+            done: parsed.weeklyData?.done || '',
+            changes: parsed.weeklyData?.changes || '',
+            praise: parsed.weeklyData?.praise || ''
+          };
+        } else {
+          appState.curriculum = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
+        }
+      } catch (e) {
+        console.error('Failed to load state:', e);
+        appState.curriculum = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
+      }
+      if (!appState.curriculum.some(m => m.id === selectedDailyMonthId)) {
+        selectedDailyMonthId = appState.curriculum[0].id;
+      }
+      if (!appState.curriculum.some(m => m.id === selectedSettingsMonthId)) {
+        selectedSettingsMonthId = appState.curriculum[0].id;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        updateTotalRecordedDays();
+      } catch (e) {
+        console.error('Failed to save state:', e);
+      }
+    }
+
+    function updateTotalRecordedDays() {
+      const count = Object.values(appState.dailyLogs).filter(log =>
+        (log.checkedIds && log.checkedIds.length > 0) ||
+        (log.changes && log.changes.trim() !== '') ||
+        (log.questions && log.questions.trim() !== '')
+      ).length;
+      document.getElementById('total-recorded-days').textContent = count;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2400);
+    }
+
+    function copyTextToClipboard(text, successMessage) {
+      const helper = document.getElementById('clipboard-helper');
+      helper.value = text;
+      helper.select();
+      helper.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast(successMessage || 'クリップボードにコピーしました！');
+      } catch (err) {
+        showToast('コピーに失敗しました。手動で選択してコピーしてください。');
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Lookup exercise info by ID across entire curriculum
+    function findExerciseById(id) {
+      for (const month of appState.curriculum) {
+        for (const step of month.steps) {
+          const w = step.works.find(item => item.id === id);
+          if (w) return { monthTitle: month.title, stepTitle: step.title, name: w.name, type: 'ワーク' };
+          const g = step.gaps.find(item => item.id === id);
+          if (g) return { monthTitle: month.title, stepTitle: step.title, name: g.name, type: '隙間' };
+        }
+      }
+      return null;
+    }
+
+    // ==========================================
+    // 4. NAVIGATION
+    // ==========================================
+    function switchTab(tabName) {
+      currentTab = tabName;
+      ['daily', 'weekly', 'history', 'settings'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+          nav.classList.remove('text-gray-400', 'font-medium');
+          nav.classList.add('text-sage-600', 'font-bold');
+        } else {
+          sec.classList.add('hidden');
+          nav.classList.remove('text-sage-600', 'font-bold');
+          nav.classList.add('text-gray-400', 'font-medium');
+        }
+      });
+
+      if (tabName === 'daily') renderDailyView();
+      if (tabName === 'weekly') renderWeeklyView();
+      if (tabName === 'history') renderHistoryView();
+      if (tabName === 'settings') renderSettingsView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==========================================
+    // 5. TAB 1: DAILY RECORD & REPORT
+    // ==========================================
+    function getOrCreateDailyLog(dateStr) {
+      if (!appState.dailyLogs[dateStr]) {
+        appState.dailyLogs[dateStr] = { checkedIds: [], changes: '', questions: '' };
+      }
+      return appState.dailyLogs[dateStr];
+    }
+
+    function changeDate(offsetDays) {
+      const [y, m, d] = selectedDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + offsetDays);
+      const ny = dt.getFullYear();
+      const nm = String(dt.getMonth() + 1).padStart(2, '0');
+      const nd = String(dt.getDate()).padStart(2, '0');
+      selectedDate = `${ny}-${nm}-${nd}`;
+      renderDailyView();
+    }
+
+    function onDatePickerChange(val) {
+      if (!val) return;
+      selectedDate = val;
+      renderDailyView();
+    }
+
+    function goToToday() {
+      selectedDate = getTodayStr();
+      renderDailyView();
+    }
+
+    function selectDailyMonth(monthId) {
+      selectedDailyMonthId = monthId;
+      renderDailyView();
+    }
+
+    function toggleGoalBanner() {
+      goalBannerOpen = !goalBannerOpen;
+      const list = document.getElementById('month-goal-list');
+      const chev = document.getElementById('month-goal-chevron');
+      if (goalBannerOpen) {
+        list.classList.remove('hidden');
+        chev.classList.remove('-rotate-90');
+      } else {
+        list.classList.add('hidden');
+        chev.classList.add('-rotate-90');
+      }
+    }
+
+    function toggleStepAccordion(stepId) {
+      if (openStepIds.has(stepId)) {
+        openStepIds.delete(stepId);
+      } else {
+        openStepIds.add(stepId);
+      }
+      renderDailySteps();
+    }
+
+    function toggleExerciseCheck(exerciseId) {
+      const log = getOrCreateDailyLog(selectedDate);
+      const idx = log.checkedIds.indexOf(exerciseId);
+      if (idx >= 0) {
+        log.checkedIds.splice(idx, 1);
+      } else {
+        log.checkedIds.push(exerciseId);
+      }
+      saveState();
+      renderDailySteps();
+      updateDailySummaryAndPreview();
+    }
+
+    function clearTodayChecks() {
+      const log = getOrCreateDailyLog(selectedDate);
+      if (log.checkedIds.length === 0) return;
+      log.checkedIds = [];
+      saveState();
+      renderDailySteps();
+      updateDailySummaryAndPreview();
+      showToast('この日のチェックをクリアしました');
+    }
+
+    function saveDailyText() {
+      const log = getOrCreateDailyLog(selectedDate);
+      log.changes = document.getElementById('daily-changes-input').value;
+      log.questions = document.getElementById('daily-questions-input').value;
+      saveState();
+      updateDailySummaryAndPreview();
+    }
+
+    function renderDailyView() {
+      // Date header
+      document.getElementById('daily-date-picker').value = selectedDate;
+      const fmt = formatDateWithWeekday(selectedDate);
+      document.getElementById('daily-weekday-label').textContent = `(${fmt.weekday})`;
+
+      const isToday = selectedDate === getTodayStr();
+      const btnToday = document.getElementById('btn-go-today');
+      if (isToday) {
+        btnToday.classList.add('hidden');
+      } else {
+        btnToday.classList.remove('hidden');
+      }
+
+      // Month tabs
+      const monthTabsContainer = document.getElementById('daily-month-tabs');
+      monthTabsContainer.innerHTML = appState.curriculum.map(m => {
+        const active = m.id === selectedDailyMonthId;
+        return `
+          <button type="button" onclick="selectDailyMonth('${m.id}')"
+            class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${
+              active
+                ? 'bg-sage-600 text-white shadow-xs'
+                : 'bg-white text-sage-700 border border-ivory-300 hover:bg-sage-50'
+            }">
+            ${escapeHtml(m.title)}
+          </button>
+        `;
+      }).join('') + `
+        <button type="button" onclick="switchTab('settings')"
+          class="px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-ivory-100 text-sage-600 border border-dashed border-sage-300 hover:bg-sage-50 transition">
+          ＋ 月を追加
+        </button>
+      `;
+
+      // Goals banner
+      const currentMonth = appState.curriculum.find(m => m.id === selectedDailyMonthId) || appState.curriculum[0];
+      document.getElementById('month-goal-title').textContent = `${currentMonth.title}の目標`;
+      const goalListEl = document.getElementById('month-goal-list');
+      if (currentMonth.goals && currentMonth.goals.length > 0) {
+        goalListEl.innerHTML = currentMonth.goals.map(g => `<li>${escapeHtml(g)}</li>`).join('');
+      } else {
+        goalListEl.innerHTML = `<li class="text-sage-400 list-none -ml-4">目標は未設定です（「メニュー編集」から追加できます）</li>`;
+      }
+
+      // Text inputs
+      const log = getOrCreateDailyLog(selectedDate);
+      document.getElementById('daily-changes-input').value = log.changes || '';
+      document.getElementById('daily-questions-input').value = log.questions || '';
+
+      renderDailySteps();
+      updateDailySummaryAndPreview();
+    }
+
+    function renderDailySteps() {
+      const currentMonth = appState.curriculum.find(m => m.id === selectedDailyMonthId) || appState.curriculum[0];
+      const log = getOrCreateDailyLog(selectedDate);
+      const checkedSet = new Set(log.checkedIds || []);
+      const container = document.getElementById('daily-steps-container');
+
+      container.innerHTML = currentMonth.steps.map(step => {
+        const isOpen = openStepIds.has(step.id);
+        const totalInStep = step.works.length + step.gaps.length;
+        const checkedInStep = [...step.works, ...step.gaps].filter(i => checkedSet.has(i.id)).length;
+
+        const worksHtml = step.works.length > 0 ? `
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold text-sage-600 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-sage-500"></span>
+              <span>ワーク・動画</span>
+            </div>
+            <div class="space-y-1.5">
+              ${step.works.map(item => renderExerciseCheckItem(item, checkedSet.has(item.id))).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        const gapsHtml = step.gaps.length > 0 ? `
+          <div class="space-y-1.5 ${step.works.length > 0 ? 'pt-2 border-t border-ivory-200' : ''}">
+            <div class="text-[11px] font-bold text-terracotta-500 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-terracotta-400"></span>
+              <span>隙間トレーニング</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              ${step.gaps.map(item => renderExerciseCheckItem(item, checkedSet.has(item.id))).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        const emptyHtml = totalInStep === 0 ? `
+          <p class="text-xs text-gray-400 py-1">種目が登録されていません。「メニュー編集」から追加できます。</p>
+        ` : '';
+
+        return `
+          <div class="bg-white rounded-2xl border border-ivory-300 shadow-2xs overflow-hidden">
+            <button type="button" onclick="toggleStepAccordion('${step.id}')"
+              class="w-full px-4 py-3 flex items-center justify-between bg-ivory-50/70 hover:bg-ivory-100/70 transition">
+              <div class="flex items-center gap-2">
+                <span class="font-round font-bold text-sm text-white bg-sage-600 px-2.5 py-0.5 rounded-lg">${escapeHtml(step.title)}</span>
+                ${checkedInStep > 0
+                  ? `<span class="text-xs font-bold text-sage-700 bg-sage-100 px-2 py-0.5 rounded-full">✓ ${checkedInStep}/${totalInStep}</span>`
+                  : `<span class="text-xs text-gray-400">${totalInStep}種目</span>`
+                }
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sage-600 transition-transform ${isOpen ? '' : '-rotate-90'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="${isOpen ? 'p-3.5 space-y-3' : 'hidden'}">
+              ${worksHtml}
+              ${gapsHtml}
+              ${emptyHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderExerciseCheckItem(item, isChecked) {
+      return `
+        <button type="button" onclick="toggleExerciseCheck('${item.id}')"
+          class="w-full text-left p-2.5 rounded-xl border transition flex items-start gap-2.5 active:scale-[0.99] ${
+            isChecked
+              ? 'bg-sage-50 border-sage-400 text-sage-900 shadow-2xs'
+              : 'bg-ivory-50/60 border-ivory-200 text-sage-800 hover:bg-ivory-100'
+          }">
+          <span class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition ${
+            isChecked ? 'bg-sage-600 text-white' : 'bg-white border-2 border-sage-300'
+          }">
+            ${isChecked ? '<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+          </span>
+          <span class="text-xs sm:text-sm font-medium leading-snug ${isChecked ? 'font-bold text-sage-800' : ''}">${escapeHtml(item.name)}</span>
+        </button>
+      `;
+    }
+
+    function updateDailySummaryAndPreview() {
+      const log = getOrCreateDailyLog(selectedDate);
+      const checkedIds = log.checkedIds || [];
+      document.getElementById('daily-checked-count').textContent = checkedIds.length;
+
+      const statusEl = document.getElementById('daily-record-status');
+      if (checkedIds.length > 0 || (log.changes && log.changes.trim()) || (log.questions && log.questions.trim())) {
+        statusEl.textContent = '● 記録あり';
+        statusEl.className = 'text-[11px] font-bold text-sage-600';
+      } else {
+        statusEl.textContent = '未記録';
+        statusEl.className = 'text-[11px] font-medium text-gray-400';
+      }
+
+      const reportText = generateDailyReportText(selectedDate);
+      document.getElementById('daily-report-preview').textContent = reportText;
+    }
+
+    function generateDailyReportText(dateStr) {
+      const log = getOrCreateDailyLog(dateStr);
+      const fmt = formatDateWithWeekday(dateStr);
+      const lines = [];
+      lines.push(`【日報】${fmt.slash}（${fmt.weekday}）`);
+      lines.push(`■ 今日やったエクササイズ`);
+
+      if (log.checkedIds && log.checkedIds.length > 0) {
+        log.checkedIds.forEach(id => {
+          const info = findExerciseById(id);
+          if (info) {
+            lines.push(`・[${info.stepTitle}] ${info.name}`);
+          }
+        });
+      } else {
+        lines.push(`・（実施したエクササイズをチェックしてください）`);
+      }
+
+      lines.push('');
+      lines.push(`■ 感じた身体の変化・気づき`);
+      lines.push(log.changes && log.changes.trim() ? log.changes.trim() : '・');
+
+      if (log.questions && log.questions.trim()) {
+        lines.push('');
+        lines.push(`■ 疑問・質問`);
+        lines.push(log.questions.trim());
+      }
+
+      return lines.join('\n');
+    }
+
+    function copyDailyReport() {
+      const text = generateDailyReportText(selectedDate);
+      copyTextToClipboard(text, '日報をコピーしました！そのまま貼り付けて投稿できます');
+    }
+
+    // ==========================================
+    // 6. TAB 2: WEEKLY REPORT
+    // ==========================================
+    function resetWeeklyRangeToLast7Days() {
+      const end = new Date();
+      const start = new Date();
+      start.setDate(end.getDate() - 6);
+      document.getElementById('weekly-start-date').value = toDateStr(start);
+      document.getElementById('weekly-end-date').value = toDateStr(end);
+      updateWeeklySummary();
+    }
+
+    function toDateStr(dt) {
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function renderWeeklyView() {
+      const startInput = document.getElementById('weekly-start-date');
+      const endInput = document.getElementById('weekly-end-date');
+      if (!startInput.value || !endInput.value) {
+        resetWeeklyRangeToLast7Days();
+      }
+
+      document.getElementById('weekly-goal-6m').value = appState.weeklyData.goal6m || '';
+      document.getElementById('weekly-goal-month').value = appState.weeklyData.goalMonth || '';
+      document.getElementById('weekly-done').value = appState.weeklyData.done || '';
+      document.getElementById('weekly-changes').value = appState.weeklyData.changes || '';
+      document.getElementById('weekly-praise').value = appState.weeklyData.praise || '';
+
+      updateWeeklySummary();
+    }
+
+    function getWeeklyAggregatedData() {
+      const startStr = document.getElementById('weekly-start-date').value;
+      const endStr = document.getElementById('weekly-end-date').value;
+      const exerciseCounts = {}; // id -> count
+      const dailyNotes = []; // { dateStr, text }
+      let activeDays = 0;
+
+      if (startStr && endStr && startStr <= endStr) {
+        const sortedDates = Object.keys(appState.dailyLogs).sort();
+        for (const d of sortedDates) {
+          if (d >= startStr && d <= endStr) {
+            const log = appState.dailyLogs[d];
+            const hasEx = log.checkedIds && log.checkedIds.length > 0;
+            const hasNote = log.changes && log.changes.trim() !== '';
+            if (hasEx || hasNote) activeDays++;
+            if (hasEx) {
+              log.checkedIds.forEach(id => {
+                exerciseCounts[id] = (exerciseCounts[id] || 0) + 1;
+              });
+            }
+            if (hasNote) {
+              dailyNotes.push({ dateStr: d, text: log.changes.trim() });
+            }
+          }
+        }
+      }
+
+      const sortedExercises = Object.entries(exerciseCounts)
+        .map(([id, count]) => ({ info: findExerciseById(id), count }))
+        .filter(item => item.info !== null)
+        .sort((a, b) => b.count - a.count);
+
+      return { activeDays, sortedExercises, dailyNotes };
+    }
+
+    function updateWeeklySummary() {
+      const { activeDays, sortedExercises, dailyNotes } = getWeeklyAggregatedData();
+      document.getElementById('weekly-active-days-badge').textContent = `記録 ${activeDays}日`;
+
+      const exBox = document.getElementById('weekly-exercise-summary');
+      if (sortedExercises.length > 0) {
+        exBox.innerHTML = sortedExercises.map(item => `
+          <div class="flex items-center justify-between py-0.5 border-b border-ivory-100 last:border-none">
+            <span>・[${escapeHtml(item.info.stepTitle)}] ${escapeHtml(item.info.name)}</span>
+            <span class="font-bold text-sage-600 shrink-0 ml-2">${item.count}回</span>
+          </div>
+        `).join('');
+      } else {
+        exBox.innerHTML = `<p class="text-gray-400">この期間のチェック記録はまだありません。</p>`;
+      }
+
+      const noteBox = document.getElementById('weekly-changes-summary');
+      if (dailyNotes.length > 0) {
+        noteBox.innerHTML = dailyNotes.map(n => {
+          const fmt = formatDateWithWeekday(n.dateStr);
+          return `
+            <div class="bg-ivory-50 p-2 rounded-lg">
+              <span class="font-bold text-sage-600">${fmt.slash.slice(5)}（${fmt.weekday}）：</span>
+              <span>${escapeHtml(n.text)}</span>
+            </div>
+          `;
+        }).join('');
+      } else {
+        noteBox.innerHTML = `<p class="text-gray-400">この期間の身体の変化メモはまだありません。</p>`;
+      }
+
+      updateWeeklyPreview();
+    }
+
+    function insertExercisesToWeekly() {
+      const { activeDays, sortedExercises } = getWeeklyAggregatedData();
+      if (sortedExercises.length === 0) {
+        showToast('引用できるエクササイズ記録がありません');
+        return;
+      }
+      const lines = sortedExercises.map(item => `・${item.info.name}（${item.count}回）`);
+      if (activeDays > 0) {
+        lines.unshift(`・今週は${activeDays}日間エクササイズに取り組めた！`);
+      }
+      const textarea = document.getElementById('weekly-done');
+      const current = textarea.value.trim();
+      textarea.value = current ? `${current}\n${lines.join('\n')}` : lines.join('\n');
+      saveWeeklyData();
+      showToast('❸今週できたことに引用しました');
+    }
+
+    function insertChangesToWeekly() {
+      const { dailyNotes } = getWeeklyAggregatedData();
+      if (dailyNotes.length === 0) {
+        showToast('引用できる身体の変化メモがありません');
+        return;
+      }
+      const lines = dailyNotes.map(n => `・${n.text.replace(/\n+/g, ' ')}`);
+      const textarea = document.getElementById('weekly-changes');
+      const current = textarea.value.trim();
+      textarea.value = current ? `${current}\n${lines.join('\n')}` : lines.join('\n');
+      saveWeeklyData();
+      showToast('❹今週の変化・気づきに引用しました');
+    }
+
+    function saveWeeklyData() {
+      appState.weeklyData.goal6m = document.getElementById('weekly-goal-6m').value;
+      appState.weeklyData.goalMonth = document.getElementById('weekly-goal-month').value;
+      appState.weeklyData.done = document.getElementById('weekly-done').value;
+      appState.weeklyData.changes = document.getElementById('weekly-changes').value;
+      appState.weeklyData.praise = document.getElementById('weekly-praise').value;
+      saveState();
+      updateWeeklyPreview();
+    }
+
+    function formatBulletLines(text) {
+      const trimmed = (text || '').trim();
+      if (!trimmed) return '・';
+      return trimmed.split('\n').map(line => {
+        const l = line.trim();
+        if (!l) return '';
+        return l.startsWith('・') ? l : `・${l}`;
+      }).filter(Boolean).join('\n');
+    }
+
+    function generateWeeklyReportText() {
+      const w = appState.weeklyData;
+      const lines = [
+        '【週報】',
+        '❶6ヶ月後の目標',
+        formatBulletLines(w.goal6m),
+        '',
+        '❷今月の目標',
+        '　（できるだけ達成/未達成がわかる形で記載）',
+        formatBulletLines(w.goalMonth),
+        '',
+        '❸今週できたこと',
+        '　（エクササイズ以外もOK）',
+        formatBulletLines(w.done),
+        '',
+        '❹今週の変化・気づき',
+        '　（体調、体型、マインド、なんでもOK）',
+        formatBulletLines(w.changes),
+        '',
+        '❺最後に、自分に最高の褒め言葉を！',
+        (w.praise && w.praise.trim()) ? w.praise.trim() : '・'
+      ];
+      return lines.join('\n');
+    }
+
+    function updateWeeklyPreview() {
+      document.getElementById('weekly-report-preview').textContent = generateWeeklyReportText();
+    }
+
+    function copyWeeklyReport() {
+      const text = generateWeeklyReportText();
+      copyTextToClipboard(text, '週報をコピーしました！そのまま貼り付けて投稿できます');
+    }
+
+    // ==========================================
+    // 7. TAB 3: HISTORY & CALENDAR
+    // ==========================================
+    function changeHistoryMonth(delta) {
+      historyMonth += delta;
+      if (historyMonth < 0) {
+        historyMonth = 11;
+        historyYear--;
+      } else if (historyMonth > 11) {
+        historyMonth = 0;
+        historyYear++;
+      }
+      renderHistoryView();
+    }
+
+    function jumpToDailyDate(dateStr) {
+      selectedDate = dateStr;
+      switchTab('daily');
+    }
+
+    function renderHistoryView() {
+      document.getElementById('history-month-title').textContent = `${historyYear}年 ${historyMonth + 1}月`;
+
+      const firstDay = new Date(historyYear, historyMonth, 1).getDay();
+      const daysInMonth = new Date(historyYear, historyMonth + 1, 0).getDate();
+      const todayStr = getTodayStr();
+
+      const grid = document.getElementById('history-calendar-grid');
+      let cellsHtml = '';
+
+      for (let i = 0; i < firstDay; i++) {
+        cellsHtml += `<div class="h-12"></div>`;
+      }
+
+      const monthPrefix = `${historyYear}-${String(historyMonth + 1).padStart(2, '0')}`;
+      const recordedInMonth = [];
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dStr = `${monthPrefix}-${String(day).padStart(2, '0')}`;
+        const log = appState.dailyLogs[dStr];
+        const exCount = log?.checkedIds?.length || 0;
+        const hasNote = !!(log?.changes && log.changes.trim());
+        const isToday = dStr === todayStr;
+
+        if (exCount > 0 || hasNote || (log?.questions && log.questions.trim())) {
+          recordedInMonth.push({ dateStr: dStr, log });
+        }
+
+        cellsHtml += `
+          <button type="button" onclick="jumpToDailyDate('${dStr}')"
+            class="h-12 rounded-xl flex flex-col items-center justify-center relative transition border ${
+              exCount > 0
+                ? 'bg-sage-50 border-sage-300 text-sage-900 font-bold'
+                : 'bg-ivory-50/50 border-transparent text-sage-700 hover:bg-ivory-100'
+            } ${isToday ? 'ring-2 ring-terracotta-400' : ''}">
+            <span class="text-xs">${day}</span>
+            <div class="flex items-center gap-0.5 mt-0.5 h-2">
+              ${exCount > 0 ? `<span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span>` : ''}
+              ${hasNote ? `<span class="w-1.5 h-1.5 rounded-full bg-terracotta-400"></span>` : ''}
+            </div>
+          </button>
+        `;
+      }
+      grid.innerHTML = cellsHtml;
+
+      // Timeline list (newest first)
+      const timelineEl = document.getElementById('history-timeline-list');
+      if (recordedInMonth.length === 0) {
+        timelineEl.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 text-center border border-ivory-300 text-xs text-gray-400">
+            この月の記録はまだありません。カレンダーの日付をタップして記録を追加できます。
+          </div>
+        `;
+      } else {
+        recordedInMonth.sort((a, b) => b.dateStr.localeCompare(a.dateStr));
+        timelineEl.innerHTML = recordedInMonth.map(({ dateStr, log }) => {
+          const fmt = formatDateWithWeekday(dateStr);
+          const names = (log.checkedIds || [])
+            .map(id => findExerciseById(id)?.name)
+            .filter(Boolean);
+          return `
+            <button type="button" onclick="jumpToDailyDate('${dateStr}')"
+              class="w-full text-left bg-white rounded-2xl p-3.5 border border-ivory-300 shadow-2xs hover:border-sage-400 transition space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-round font-bold text-sm text-sage-800">${fmt.slash}（${fmt.weekday}）</span>
+                <span class="text-[11px] font-bold bg-sage-100 text-sage-700 px-2.5 py-0.5 rounded-full">実施 ${names.length}種目</span>
+              </div>
+              ${names.length > 0 ? `
+                <div class="flex flex-wrap gap-1">
+                  ${names.map(n => `<span class="text-[11px] bg-ivory-100 text-sage-700 px-2 py-0.5 rounded-md">${escapeHtml(n)}</span>`).join('')}
+                </div>
+              ` : ''}
+              ${log.changes && log.changes.trim() ? `
+                <p class="text-xs text-sage-700 bg-sage-50/70 p-2 rounded-xl line-clamp-2">💬 ${escapeHtml(log.changes.trim())}</p>
+              ` : ''}
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    // ==========================================
+    // 8. TAB 4: CURRICULUM SETTINGS & BACKUP
+    // ==========================================
+    function renderSettingsView() {
+      const monthTabs = document.getElementById('settings-month-tabs');
+      monthTabs.innerHTML = appState.curriculum.map(m => {
+        const active = m.id === selectedSettingsMonthId;
+        return `
+          <button type="button" onclick="selectSettingsMonth('${m.id}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
+              active ? 'bg-sage-600 text-white' : 'bg-ivory-100 text-sage-700 hover:bg-ivory-200'
+            }">
+            ${escapeHtml(m.title)}
+          </button>
+        `;
+      }).join('');
+
+      const month = appState.curriculum.find(m => m.id === selectedSettingsMonthId) || appState.curriculum[0];
+
+      // Goals editor
+      const goalsList = document.getElementById('settings-goals-list');
+      goalsList.innerHTML = (month.goals || []).map((g, idx) => `
+        <div class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-ivory-200">
+          <span class="text-xs text-sage-800 flex-1">${escapeHtml(g)}</span>
+          <button type="button" onclick="deleteMonthGoal(${idx})" class="text-gray-400 hover:text-red-500 text-xs px-1" aria-label="削除">✕</button>
+        </div>
+      `).join('') || `<p class="text-[11px] text-gray-400">目標は未登録です</p>`;
+
+      // Steps editor
+      const stepsEditor = document.getElementById('settings-steps-editor');
+      stepsEditor.innerHTML = month.steps.map(step => `
+        <div class="bg-ivory-50 rounded-xl p-3 border border-ivory-300 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-round font-bold text-sm text-sage-800">${escapeHtml(step.title)}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openAddExerciseModal('${step.id}', 'works')" class="text-[11px] font-bold bg-sage-600 text-white px-2 py-1 rounded-lg">＋ワーク</button>
+              <button type="button" onclick="openAddExerciseModal('${step.id}', 'gaps')" class="text-[11px] font-bold bg-terracotta-500 text-white px-2 py-1 rounded-lg">＋隙間トレ</button>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="text-[10px] font-bold text-sage-600">ワーク・動画</div>
+            ${step.works.map(w => renderSettingsExerciseRow(step.id, 'works', w)).join('') || `<p class="text-[11px] text-gray-400 pl-1">なし</p>`}
+          </div>
+
+          <div class="space-y-1">
+            <div class="text-[10px] font-bold text-terracotta-500">隙間トレーニング</div>
+            ${step.gaps.map(g => renderSettingsExerciseRow(step.id, 'gaps', g)).join('') || `<p class="text-[11px] text-gray-400 pl-1">なし</p>`}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderSettingsExerciseRow(stepId, category, item) {
+      return `
+        <div class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-ivory-200 text-xs">
+          <span class="text-sage-800 flex-1 pr-2">${escapeHtml(item.name)}</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="openEditExerciseModal('${stepId}', '${category}', '${item.id}')" class="text-sage-600 hover:underline font-bold text-[11px]">編集</button>
+            <button type="button" onclick="deleteExerciseItem('${stepId}', '${category}', '${item.id}')" class="text-gray-400 hover:text-red-500 text-xs">✕</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectSettingsMonth(monthId) {
+      selectedSettingsMonthId = monthId;
+      renderSettingsView();
+    }
+
+    // Modal Helper
+    function openModal({ title, desc, bodyHtml, onConfirm }) {
+      document.getElementById('modal-title').textContent = title;
+      const descEl = document.getElementById('modal-desc');
+      if (desc) {
+        descEl.textContent = desc;
+        descEl.classList.remove('hidden');
+      } else {
+        descEl.classList.add('hidden');
+      }
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      const confirmBtn = document.getElementById('modal-confirm-btn');
+      confirmBtn.onclick = () => {
+        onConfirm();
+        closeModal();
+      };
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    function openAddMonthModal() {
+      const nextNum = appState.curriculum.length + 1;
+      openModal({
+        title: '新しい月を追加',
+        desc: '3ヶ月目以降の新しいカリキュラム月を追加します。STEP枠も4つ自動で作成されます。',
+        bodyHtml: `
+          <div>
+            <label class="block text-xs font-bold text-sage-700 mb-1">月のタイトル</label>
+            <input id="modal-month-title" type="text" value="${nextNum}ヶ月目" class="w-full rounded-xl border border-ivory-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400" />
+          </div>
+        `,
+        onConfirm: () => {
+          const val = document.getElementById('modal-month-title').value.trim();
+          if (!val) return;
+          const newId = 'month-' + Date.now();
+          const steps = [1, 2, 3, 4].map(i => ({
+            id: `step-${Date.now()}-${i}`,
+            title: `STEP${nextNum}-${i}`,
+            works: [],
+            gaps: []
+          }));
+          appState.curriculum.push({
+            id: newId,
+            title: val,
+            goals: [],
+            steps
+          });
+          steps.forEach(s => openStepIds.add(s.id));
+          selectedSettingsMonthId = newId;
+          selectedDailyMonthId = newId;
+          saveState();
+          renderSettingsView();
+          showToast(`「${val}」を追加しました`);
+        }
+      });
+    }
+
+    function addGoalToSelectedMonth() {
+      openModal({
+        title: '今月の目標を追加',
+        bodyHtml: `
+          <input id="modal-goal-input" type="text" placeholder="例：毎日壁立ちを1分やる" class="w-full rounded-xl border border-ivory-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400" />
+        `,
+        onConfirm: () => {
+          const val = document.getElementById('modal-goal-input').value.trim();
+          if (!val) return;
+          const month = appState.curriculum.find(m => m.id === selectedSettingsMonthId);
+          if (month) {
+            month.goals = month.goals || [];
+            month.goals.push(val);
+            saveState();
+            renderSettingsView();
+            showToast('目標を追加しました');
+          }
+        }
+      });
+    }
+
+    function deleteMonthGoal(idx) {
+      const month = appState.curriculum.find(m => m.id === selectedSettingsMonthId);
+      if (month && month.goals) {
+        month.goals.splice(idx, 1);
+        saveState();
+        renderSettingsView();
+      }
+    }
+
+    function addStepToSelectedMonth() {
+      const month = appState.curriculum.find(m => m.id === selectedSettingsMonthId);
+      if (!month) return;
+      const nextStepNum = month.steps.length + 1;
+      openModal({
+        title: '新しいSTEPを追加',
+        bodyHtml: `
+          <input id="modal-step-title" type="text" value="STEP-${nextStepNum}" class="w-full rounded-xl border border-ivory-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400" />
+        `,
+        onConfirm: () => {
+          const val = document.getElementById('modal-step-title').value.trim();
+          if (!val) return;
+          const newStep = {
+            id: 'step-' + Date.now(),
+            title: val,
+            works: [],
+            gaps: []
+          };
+          month.steps.push(newStep);
+          openStepIds.add(newStep.id);
+          saveState();
+          renderSettingsView();
+          showToast(`${val}を追加しました`);
+        }
+      });
+    }
+
+    function openAddExerciseModal(stepId, category) {
+      const label = category === 'works' ? 'ワーク・動画' : '隙間トレーニング';
+      openModal({
+        title: `${label}を追加`,
+        bodyHtml: `
+          <input id="modal-ex-name" type="text" placeholder="種目名を入力してください" class="w-full rounded-xl border border-ivory-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400" />
+        `,
+        onConfirm: () => {
+          const val = document.getElementById('modal-ex-name').value.trim();
+          if (!val) return;
+          const month = appState.curriculum.find(m => m.id === selectedSettingsMonthId);
+          const step = month?.steps.find(s => s.id === stepId);
+          if (step) {
+            step[category].push({
+              id: 'ex-' + Date.now(),
+              name: val
+            });
+            saveState();
+            renderSettingsView();
+            showToast('種目を追加しました');
+          }
+        }
+      });
+    }
+
+    function openEditExerciseModal(stepId, category, itemId) {
+      const month = appState.curriculum.find(m => m.id === selectedSettingsMonthId);
+      const step = month?.steps.find(s => s.id === stepId);
+      const item = step?.[category].find(i => i.id === itemId);
+      if (!item) return;
+
+      openModal({
+        title: '種目名を編集',
+        bodyHtml: `
+          <input id="modal-ex-edit-name" type="text" value="${escapeHtml(item.name)}" class="w-full rounded-xl border border-ivory-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sage-400" />
+        `,
+        onConfirm: () => {
+          const val = document.getElementById('modal-ex-edit-name').value.trim();
+          if (!val) return;
+          item.name = val;
+          saveState();
+          renderSettingsView();
+          showToast('種目名を更新しました');
+        }
+      });
+    }
+
+    function deleteExerciseItem(stepId, category, itemId) {
+      const month = appState.curriculum.find(m => m.id === selectedSettingsMonthId);
+      const step = month?.steps.find(s => s.id === stepId);
+      if (step) {
+        step[category] = step[category].filter(i => i.id !== itemId);
+        saveState();
+        renderSettingsView();
+        showToast('種目を削除しました');
+      }
+    }
+
+    // JSON Backup & Restore
+    function exportBackupJSON() {
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `exercise-backup-${getTodayStr()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('バックアップファイルを保存しました');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.curriculum) && typeof parsed.dailyLogs === 'object') {
+            appState = parsed;
+            saveState();
+            renderSettingsView();
+            showToast('バックアップデータを復元しました！');
+          } else {
+            showToast('ファイル形式が正しくありません');
+          }
+        } catch (err) {
+          showToast('読み込みに失敗しました');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    // ==========================================
+    // 9. INITIALIZATION
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateTotalRecordedDays();
+      renderDailyView();
+    });
+  </script>
+</body>
+</html>
