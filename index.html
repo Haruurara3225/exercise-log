@@ -30,7 +30,7 @@
             ivory: {
               50: '#FDFCFA',
               100: '#F9F6F0',
-　　　　200: '#F1EBE0',
+              200: '#F1EBE0',
               300: '#E5DCCB',
             },
             terracotta: {
@@ -102,8 +102,7 @@
         <span id="total-recorded-days" class="text-sage-800 text-sm">0</span>
         <span>日</span>
       </div>
-
-   </div>
+    </div>
   </header>
 
   <!-- Main Content Area -->
@@ -135,7 +134,6 @@
           <button type="button" onclick="changeDate(1)" class="p-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 active:scale-95 text-sage-700 transition" aria-label="翌日">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
-
         </div>
       </div>
 
@@ -163,9 +161,33 @@
       <!-- Checked Summary Pill -->
       <div class="flex items-center justify-between bg-white px-4 py-2.5 rounded-2xl border border-ivory-300 shadow-2xs">
         <span class="text-xs font-bold text-sage-700">この日にチェックした種目</span>
-   <div class="flex items-center gap-2">
-          <span class="font-round font-bold text-base text-sage-600"><span id="daily-checked-count">0</span> 件</span>
+        <div class="flex items-center gap-2">
+          <span class="font-round font-bold text-base text-sage-600"><span id="daily-checked-count">0</span> 件（延べ <span id="daily-total-reps">0</span> 回）</span>
           <button type="button" onclick="clearTodayChecks()" class="text-[11px] text-gray-400 hover:text-red-500 underline ml-1">クリア</button>
+        </div>
+      </div>
+
+      <!-- Stale / Haven't Done Lately Reminder Banner -->
+      <div id="stale-reminder-card" class="bg-ivory-50 border border-terracotta-400/50 rounded-2xl p-3.5 shadow-2xs space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" onclick="toggleStaleReminder()" class="flex items-center gap-1.5 text-left font-round font-bold text-xs sm:text-sm text-sage-800">
+            <span>🌿</span>
+            <span>最近やっていないですよー！</span>
+            <span id="stale-reminder-count" class="text-[11px] font-bold bg-terracotta-400/20 text-terracotta-500 px-2 py-0.5 rounded-full">0件</span>
+          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <label for="stale-days-select" class="text-[10px] text-sage-600">基準:</label>
+            <select id="stale-days-select" onchange="onStaleDaysChange(this.value)" class="text-[11px] font-bold bg-white border border-ivory-300 rounded-lg px-1.5 py-1 text-sage-800 focus:outline-none focus:ring-1 focus:ring-sage-400">
+              <option value="3">3日以上</option>
+              <option value="5">5日以上</option>
+              <option value="7" selected>7日以上</option>
+              <option value="14">14日以上</option>
+            </select>
+            <svg id="stale-reminder-chevron" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sage-600 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+        <div id="stale-reminder-body" class="space-y-2 pt-1 border-t border-ivory-200">
+          <!-- Rendered by JS -->
         </div>
       </div>
 
@@ -219,7 +241,8 @@
     <section id="tab-weekly" class="hidden space-y-4 animate-fade-in">
 
       <!-- Period Selector -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-ivory-300 space-y-3">        <div class="flex items-center justify-between">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-ivory-300 space-y-3">
+        <div class="flex items-center justify-between">
           <h2 class="font-round font-bold text-base text-sage-800 flex items-center gap-1.5">
             <span>📅</span>
             <span>集計期間を選択</span>
@@ -299,8 +322,6 @@
         <!-- 3. 今週できたこと -->
         <div>
           <label for="weekly-done" class="block text-xs font-bold text-sage-800 mb-0.5">
-
-0.5">
             ❸ 今週できたこと
           </label>
           <p class="text-[11px] text-sage-500 mb-1">（エクササイズ以外もOK）</p>
@@ -336,6 +357,7 @@
         </div>
         <pre id="weekly-report-preview" class="bg-white rounded-xl p-3 text-xs text-sage-800 whitespace-pre-wrap font-sans border border-sage-200 leading-relaxed select-all"></pre>
       </div>
+
     </section>
 
     <!-- ========================================== -->
@@ -397,7 +419,6 @@
         <div class="flex items-center justify-between">
           <div>
             <h2 class="font-round font-bold text-base text-sage-800">📚 講座メニューの追加・編集</h2>
-
             <p class="text-xs text-sage-500 mt-0.5">3ヶ月目以降の追加や種目のカスタマイズができます</p>
           </div>
           <button type="button" onclick="openAddMonthModal()" class="bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs flex items-center gap-1">
@@ -637,13 +658,16 @@
     // ==========================================
     let appState = {
       curriculum: [],
-      dailyLogs: {}, // { 'YYYY-MM-DD': { checkedIds: [], changes: '', questions: '' } }
+      dailyLogs: {}, // { 'YYYY-MM-DD': { checkedIds: [], counts: { [id]: number }, changes: '', questions: '' } }
       weeklyData: {
         goal6m: '',
         goalMonth: '',
         done: '',
         changes: '',
         praise: ''
+      },
+      preferences: {
+        staleThresholdDays: 7
       }
     };
 
@@ -654,6 +678,7 @@
     let selectedSettingsMonthId = 'month-1';
     let openStepIds = new Set(['step-1-1', 'step-1-2', 'step-1-3', 'step-1-4', 'step-2-1', 'step-2-2', 'step-2-3', 'step-2-4']);
     let goalBannerOpen = true;
+    let staleReminderOpen = true;
     let historyYear = new Date().getFullYear();
     let historyMonth = new Date().getMonth(); // 0-indexed
 
@@ -668,6 +693,14 @@
       return `${y}-${m}-${d}`;
     }
 
+    function diffDaysBetweenDateStr(olderDateStr, newerDateStr) {
+      const [oy, om, od] = olderDateStr.split('-').map(Number);
+      const [ny, nm, nd] = newerDateStr.split('-').map(Number);
+      const utcOlder = Date.UTC(oy, om - 1, od);
+      const utcNewer = Date.UTC(ny, nm - 1, nd);
+      return Math.floor((utcNewer - utcOlder) / (1000 * 60 * 60 * 24));
+    }
+
     function formatDateWithWeekday(dateStr) {
       const [y, m, d] = dateStr.split('-').map(Number);
       const dateObj = new Date(y, m - 1, d);
@@ -679,6 +712,37 @@
       };
     }
 
+    function normalizeDailyLog(log) {
+      const checkedIds = Array.isArray(log?.checkedIds) ? [...log.checkedIds] : [];
+      const counts = {};
+      if (log?.counts && typeof log.counts === 'object') {
+        Object.entries(log.counts).forEach(([id, c]) => {
+          const num = parseInt(c, 10);
+          if (!Number.isNaN(num) && num > 0) {
+            counts[id] = num;
+          }
+        });
+      }
+      // Backward compatibility: ensure every checkedId has at least count 1
+      checkedIds.forEach(id => {
+        if (!counts[id] || counts[id] < 1) {
+          counts[id] = 1;
+        }
+      });
+      // Ensure counts entries are reflected in checkedIds
+      Object.keys(counts).forEach(id => {
+        if (!checkedIds.includes(id)) {
+          checkedIds.push(id);
+        }
+      });
+      return {
+        checkedIds,
+        counts,
+        changes: log?.changes || '',
+        questions: log?.questions || ''
+      };
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -687,13 +751,22 @@
           appState.curriculum = Array.isArray(parsed.curriculum) && parsed.curriculum.length > 0
             ? parsed.curriculum
             : JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
-          appState.dailyLogs = parsed.dailyLogs || {};
+          const rawLogs = parsed.dailyLogs || {};
+          const normalizedLogs = {};
+          Object.entries(rawLogs).forEach(([dateStr, log]) => {
+            normalizedLogs[dateStr] = normalizeDailyLog(log);
+          });
+          appState.dailyLogs = normalizedLogs;
           appState.weeklyData = {
             goal6m: parsed.weeklyData?.goal6m || '',
             goalMonth: parsed.weeklyData?.goalMonth || '',
             done: parsed.weeklyData?.done || '',
             changes: parsed.weeklyData?.changes || '',
             praise: parsed.weeklyData?.praise || ''
+          };
+          const savedDays = parseInt(parsed.preferences?.staleThresholdDays, 10);
+          appState.preferences = {
+            staleThresholdDays: [3, 5, 7, 14].includes(savedDays) ? savedDays : 7
           };
         } else {
           appState.curriculum = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
@@ -768,12 +841,86 @@
       for (const month of appState.curriculum) {
         for (const step of month.steps) {
           const w = step.works.find(item => item.id === id);
-          if (w) return { monthTitle: month.title, stepTitle: step.title, name: w.name, type: 'ワーク' };
+          if (w) return { id: w.id, monthId: month.id, monthTitle: month.title, stepId: step.id, stepTitle: step.title, name: w.name, type: 'ワーク' };
           const g = step.gaps.find(item => item.id === id);
-          if (g) return { monthTitle: month.title, stepTitle: step.title, name: g.name, type: '隙間' };
+          if (g) return { id: g.id, monthId: month.id, monthTitle: month.title, stepId: step.id, stepTitle: step.title, name: g.name, type: '隙間' };
         }
       }
       return null;
+    }
+
+    function getAllExercisesWithMeta() {
+      const list = [];
+      for (const month of appState.curriculum) {
+        for (const step of month.steps) {
+          step.works.forEach(w => {
+            list.push({ id: w.id, monthId: month.id, monthTitle: month.title, stepId: step.id, stepTitle: step.title, name: w.name, type: 'ワーク' });
+          });
+          step.gaps.forEach(g => {
+            list.push({ id: g.id, monthId: month.id, monthTitle: month.title, stepId: step.id, stepTitle: step.title, name: g.name, type: '隙間' });
+          });
+        }
+      }
+      return list;
+    }
+
+    function getExerciseCountForDate(dateStr, exerciseId) {
+      const log = appState.dailyLogs[dateStr];
+      if (!log) return 0;
+      if (log.counts && log.counts[exerciseId] > 0) return log.counts[exerciseId];
+      if (Array.isArray(log.checkedIds) && log.checkedIds.includes(exerciseId)) return 1;
+      return 0;
+    }
+
+    // Find exercises that haven't been done for >= thresholdDays up to referenceDateStr
+    function getStaleExercises(referenceDateStr, thresholdDays) {
+      const allExercises = getAllExercisesWithMeta();
+      const sortedDates = Object.keys(appState.dailyLogs)
+        .filter(d => d <= referenceDateStr)
+        .sort()
+        .reverse(); // newest first
+
+      const staleItems = [];
+
+      for (const ex of allExercises) {
+        let lastDoneDate = null;
+        for (const d of sortedDates) {
+          if (getExerciseCountForDate(d, ex.id) > 0) {
+            lastDoneDate = d;
+            break;
+          }
+        }
+
+        if (!lastDoneDate) {
+          staleItems.push({
+            ...ex,
+            lastDoneDate: null,
+            daysElapsed: null,
+            statusLabel: 'まだ未実施'
+          });
+        } else {
+          const elapsed = diffDaysBetweenDateStr(lastDoneDate, referenceDateStr);
+          if (elapsed >= thresholdDays) {
+            const fmt = formatDateWithWeekday(lastDoneDate);
+            staleItems.push({
+              ...ex,
+              lastDoneDate,
+              daysElapsed: elapsed,
+              statusLabel: `${elapsed}日ぶり（最終: ${fmt.slash.slice(5)}）`
+            });
+          }
+        }
+      }
+
+      // Sort: never done first, then longest elapsed first
+      staleItems.sort((a, b) => {
+        if (a.daysElapsed === null && b.daysElapsed === null) return 0;
+        if (a.daysElapsed === null) return -1;
+        if (b.daysElapsed === null) return 1;
+        return b.daysElapsed - a.daysElapsed;
+      });
+
+      return staleItems;
     }
 
     // ==========================================
@@ -807,7 +954,9 @@
     // ==========================================
     function getOrCreateDailyLog(dateStr) {
       if (!appState.dailyLogs[dateStr]) {
-        appState.dailyLogs[dateStr] = { checkedIds: [], changes: '', questions: '' };
+        appState.dailyLogs[dateStr] = { checkedIds: [], counts: {}, changes: '', questions: '' };
+      } else {
+        appState.dailyLogs[dateStr] = normalizeDailyLog(appState.dailyLogs[dateStr]);
       }
       return appState.dailyLogs[dateStr];
     }
@@ -862,25 +1011,146 @@
 
     function toggleExerciseCheck(exerciseId) {
       const log = getOrCreateDailyLog(selectedDate);
-      const idx = log.checkedIds.indexOf(exerciseId);
-      if (idx >= 0) {
-        log.checkedIds.splice(idx, 1);
+      const currentCount = log.counts[exerciseId] || (log.checkedIds.includes(exerciseId) ? 1 : 0);
+      if (currentCount > 0) {
+        delete log.counts[exerciseId];
+        log.checkedIds = log.checkedIds.filter(id => id !== exerciseId);
       } else {
-        log.checkedIds.push(exerciseId);
+        log.counts[exerciseId] = 1;
+        if (!log.checkedIds.includes(exerciseId)) {
+          log.checkedIds.push(exerciseId);
+        }
       }
       saveState();
       renderDailySteps();
+      renderStaleReminderBanner();
       updateDailySummaryAndPreview();
+    }
+
+    function adjustExerciseCount(event, exerciseId, delta) {
+      if (event) event.stopPropagation();
+      const log = getOrCreateDailyLog(selectedDate);
+      const currentCount = log.counts[exerciseId] || (log.checkedIds.includes(exerciseId) ? 1 : 0);
+      const nextCount = Math.max(0, currentCount + delta);
+
+      if (nextCount === 0) {
+        delete log.counts[exerciseId];
+        log.checkedIds = log.checkedIds.filter(id => id !== exerciseId);
+      } else {
+        log.counts[exerciseId] = nextCount;
+        if (!log.checkedIds.includes(exerciseId)) {
+          log.checkedIds.push(exerciseId);
+        }
+      }
+      saveState();
+      renderDailySteps();
+      renderStaleReminderBanner();
+      updateDailySummaryAndPreview();
+      if (nextCount > 0) {
+        showToast(`記録回数を ×${nextCount} にしました`);
+      }
     }
 
     function clearTodayChecks() {
       const log = getOrCreateDailyLog(selectedDate);
       if (log.checkedIds.length === 0) return;
       log.checkedIds = [];
+      log.counts = {};
       saveState();
       renderDailySteps();
+      renderStaleReminderBanner();
       updateDailySummaryAndPreview();
       showToast('この日のチェックをクリアしました');
+    }
+
+    function toggleStaleReminder() {
+      staleReminderOpen = !staleReminderOpen;
+      const body = document.getElementById('stale-reminder-body');
+      const chev = document.getElementById('stale-reminder-chevron');
+      if (staleReminderOpen) {
+        body.classList.remove('hidden');
+        chev.classList.remove('-rotate-90');
+      } else {
+        body.classList.add('hidden');
+        chev.classList.add('-rotate-90');
+      }
+    }
+
+    function onStaleDaysChange(val) {
+      const days = parseInt(val, 10);
+      if ([3, 5, 7, 14].includes(days)) {
+        appState.preferences.staleThresholdDays = days;
+        saveState();
+        renderStaleReminderBanner();
+      }
+    }
+
+    function quickCheckStaleExercise(exerciseId, monthId, stepId) {
+      if (monthId && selectedDailyMonthId !== monthId) {
+        selectedDailyMonthId = monthId;
+        renderDailyView();
+      }
+      if (stepId) {
+        openStepIds.add(stepId);
+      }
+      const log = getOrCreateDailyLog(selectedDate);
+      const currentCount = log.counts[exerciseId] || (log.checkedIds.includes(exerciseId) ? 1 : 0);
+      const nextCount = currentCount + 1;
+      log.counts[exerciseId] = nextCount;
+      if (!log.checkedIds.includes(exerciseId)) {
+        log.checkedIds.push(exerciseId);
+      }
+      saveState();
+      renderDailySteps();
+      renderStaleReminderBanner();
+      updateDailySummaryAndPreview();
+      showToast(`実施を記録しました（×${nextCount}）`);
+    }
+
+    function renderStaleReminderBanner() {
+      const selectEl = document.getElementById('stale-days-select');
+      const thresholdDays = appState.preferences?.staleThresholdDays || 7;
+      if (selectEl) {
+        selectEl.value = String(thresholdDays);
+      }
+
+      const staleItems = getStaleExercises(selectedDate, thresholdDays);
+      const countBadge = document.getElementById('stale-reminder-count');
+      const bodyEl = document.getElementById('stale-reminder-body');
+      countBadge.textContent = `${staleItems.length}件`;
+
+      if (staleItems.length === 0) {
+        bodyEl.innerHTML = `
+          <p class="text-xs text-sage-700 py-1">
+            ✨ ${thresholdDays}日以上お休みしている種目はありません！素晴らしいペースです。
+          </p>
+        `;
+        return;
+      }
+
+      const displayItems = staleItems.slice(0, 6);
+      const remaining = staleItems.length - displayItems.length;
+
+      bodyEl.innerHTML = `
+        <p class="text-[11px] text-sage-600">
+          ${thresholdDays}日以上やっていない種目や未実施の種目です。気になるものを1つ試してみませんか？
+        </p>
+        <div class="space-y-1.5">
+          ${displayItems.map(item => `
+            <div class="flex items-center justify-between gap-2 bg-white rounded-xl px-2.5 py-2 border border-ivory-200">
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-bold text-sage-800 truncate">${escapeHtml(item.name)}</div>
+                <div class="text-[10px] text-terracotta-500 font-medium">${escapeHtml(item.stepTitle)}・${escapeHtml(item.statusLabel)}</div>
+              </div>
+              <button type="button" onclick="quickCheckStaleExercise('${item.id}', '${item.monthId}', '${item.stepId}')"
+                class="shrink-0 bg-sage-600 hover:bg-sage-700 active:scale-95 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition">
+                ＋今日やる
+              </button>
+            </div>
+          `).join('')}
+        </div>
+        ${remaining > 0 ? `<p class="text-[10px] text-sage-500 text-right">ほか ${remaining} 件の種目があります</p>` : ''}
+      `;
     }
 
     function saveDailyText() {
@@ -941,6 +1211,7 @@
       document.getElementById('daily-changes-input').value = log.changes || '';
       document.getElementById('daily-questions-input').value = log.questions || '';
 
+      renderStaleReminderBanner();
       renderDailySteps();
       updateDailySummaryAndPreview();
     }
@@ -984,51 +1255,49 @@
           <p class="text-xs text-gray-400 py-1">種目が登録されていません。「メニュー編集」から追加できます。</p>
         ` : '';
 
-        return `
-          <div class="bg-white rounded-2xl border border-ivory-300 shadow-2xs overflow-hidden">
-            <button type="button" onclick="toggleStepAccordion('${step.id}')"
-              class="w-full px-4 py-3 flex items-center justify-between bg-ivory-50/70 hover:bg-ivory-100/70 transition">
-              <div class="flex items-center gap-2">
-                <span class="font-round font-bold text-sm text-white bg-sage-600 px-2.5 py-0.5 rounded-lg">${escapeHtml(step.title)}</span>
-                ${checkedInStep > 0
-                  ? `<span class="text-xs font-bold text-sage-700 bg-sage-100 px-2 py-0.5 rounded-full">✓ ${checkedInStep}/${totalInStep}</span>`
-                  : `<span class="text-xs text-gray-400">${totalInStep}種目</span>`
-                }
-              </div>
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sage-600 transition-transform ${isOpen ? '' : '-rotate-90'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="${isOpen ? 'p-3.5 space-y-3' : 'hidden'}">
-              ${worksHtml}
-              ${gapsHtml}
-              ${emptyHtml}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderExerciseCheckItem(item, isChecked) {
+    function renderExerciseCheckItem(item, count) {
+      const isChecked = count > 0;
       return `
-        <button type="button" onclick="toggleExerciseCheck('${item.id}')"
-          class="w-full text-left p-2.5 rounded-xl border transition flex items-start gap-2.5 active:scale-[0.99] ${
-            isChecked
-              ? 'bg-sage-50 border-sage-400 text-sage-900 shadow-2xs'
-              : 'bg-ivory-50/60 border-ivory-200 text-sage-800 hover:bg-ivory-100'
-          }">
-          <span class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition ${
-            isChecked ? 'bg-sage-600 text-white' : 'bg-white border-2 border-sage-300'
-          }">
-            ${isChecked ? '<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
-          </span>
-          <span class="text-xs sm:text-sm font-medium leading-snug ${isChecked ? 'font-bold text-sage-800' : ''}">${escapeHtml(item.name)}</span>
-        </button>
+        <div class="w-full p-2.5 rounded-xl border transition flex items-center justify-between gap-2 ${
+          isChecked
+            ? 'bg-sage-50 border-sage-400 text-sage-900 shadow-2xs'
+            : 'bg-ivory-50/60 border-ivory-200 text-sage-800 hover:bg-ivory-100'
+        }">
+          <button type="button" onclick="toggleExerciseCheck('${item.id}')"
+            class="flex-1 text-left flex items-start gap-2.5 active:scale-[0.99] min-w-0">
+            <span class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition ${
+              isChecked ? 'bg-sage-600 text-white' : 'bg-white border-2 border-sage-300'
+            }">
+              ${isChecked ? '<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+            </span>
+            <span class="text-xs sm:text-sm font-medium leading-snug ${isChecked ? 'font-bold text-sage-800' : ''}">${escapeHtml(item.name)}</span>
+          </button>
+
+          <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
+            ${isChecked ? `
+              <button type="button" onclick="adjustExerciseCount(event, '${item.id}', -1)"
+                class="w-6 h-6 rounded-lg bg-white border border-sage-300 text-sage-700 hover:bg-sage-100 active:scale-95 flex items-center justify-center text-xs font-bold"
+                aria-label="回数を減らす">－</button>
+              <span class="min-w-[2.2rem] text-center font-round font-bold text-xs text-white bg-sage-600 px-1.5 py-0.5 rounded-full">×${count}</span>
+              <button type="button" onclick="adjustExerciseCount(event, '${item.id}', 1)"
+                class="w-6 h-6 rounded-lg bg-sage-600 text-white hover:bg-sage-700 active:scale-95 flex items-center justify-center text-xs font-bold"
+                aria-label="回数を増やす">＋</button>
+            ` : `
+              <button type="button" onclick="adjustExerciseCount(event, '${item.id}', 1)"
+                class="px-2 py-1 rounded-lg bg-white border border-ivory-300 text-sage-600 hover:bg-sage-50 active:scale-95 text-[11px] font-bold"
+                aria-label="1回記録する">＋1回</button>
+            `}
+          </div>
+        </div>
       `;
     }
 
     function updateDailySummaryAndPreview() {
       const log = getOrCreateDailyLog(selectedDate);
       const checkedIds = log.checkedIds || [];
+      const totalReps = checkedIds.reduce((sum, id) => sum + getExerciseCountForDate(selectedDate, id), 0);
       document.getElementById('daily-checked-count').textContent = checkedIds.length;
+      document.getElementById('daily-total-reps').textContent = totalReps;
 
       const statusEl = document.getElementById('daily-record-status');
       if (checkedIds.length > 0 || (log.changes && log.changes.trim()) || (log.questions && log.questions.trim())) {
@@ -1054,7 +1323,9 @@
         log.checkedIds.forEach(id => {
           const info = findExerciseById(id);
           if (info) {
-            lines.push(`・[${info.stepTitle}] ${info.name}`);
+            const cnt = getExerciseCountForDate(dateStr, id);
+            const countSuffix = cnt > 1 ? ` ×${cnt}` : '';
+            lines.push(`・[${info.stepTitle}] ${info.name}${countSuffix}`);
           }
         });
       } else {
@@ -1114,7 +1385,7 @@
     function getWeeklyAggregatedData() {
       const startStr = document.getElementById('weekly-start-date').value;
       const endStr = document.getElementById('weekly-end-date').value;
-      const exerciseCounts = {}; // id -> count
+      const exerciseCounts = {}; // id -> total repetitions in period
       const dailyNotes = []; // { dateStr, text }
       let activeDays = 0;
 
@@ -1122,13 +1393,14 @@
         const sortedDates = Object.keys(appState.dailyLogs).sort();
         for (const d of sortedDates) {
           if (d >= startStr && d <= endStr) {
-            const log = appState.dailyLogs[d];
+            const log = normalizeDailyLog(appState.dailyLogs[d]);
             const hasEx = log.checkedIds && log.checkedIds.length > 0;
             const hasNote = log.changes && log.changes.trim() !== '';
             if (hasEx || hasNote) activeDays++;
             if (hasEx) {
               log.checkedIds.forEach(id => {
-                exerciseCounts[id] = (exerciseCounts[id] || 0) + 1;
+                const reps = log.counts[id] || 1;
+                exerciseCounts[id] = (exerciseCounts[id] || 0) + reps;
               });
             }
             if (hasNote) {
@@ -1306,11 +1578,12 @@
         const dStr = `${monthPrefix}-${String(day).padStart(2, '0')}`;
         const log = appState.dailyLogs[dStr];
         const exCount = log?.checkedIds?.length || 0;
+        const totalReps = (log?.checkedIds || []).reduce((sum, id) => sum + getExerciseCountForDate(dStr, id), 0);
         const hasNote = !!(log?.changes && log.changes.trim());
         const isToday = dStr === todayStr;
 
         if (exCount > 0 || hasNote || (log?.questions && log.questions.trim())) {
-          recordedInMonth.push({ dateStr: dStr, log });
+          recordedInMonth.push({ dateStr: dStr, log, totalReps });
         }
 
         cellsHtml += `
@@ -1340,21 +1613,26 @@
         `;
       } else {
         recordedInMonth.sort((a, b) => b.dateStr.localeCompare(a.dateStr));
-        timelineEl.innerHTML = recordedInMonth.map(({ dateStr, log }) => {
+        timelineEl.innerHTML = recordedInMonth.map(({ dateStr, log, totalReps }) => {
           const fmt = formatDateWithWeekday(dateStr);
-          const names = (log.checkedIds || [])
-            .map(id => findExerciseById(id)?.name)
+          const labels = (log.checkedIds || [])
+            .map(id => {
+              const info = findExerciseById(id);
+              if (!info) return null;
+              const cnt = getExerciseCountForDate(dateStr, id);
+              return cnt > 1 ? `${info.name} ×${cnt}` : info.name;
+            })
             .filter(Boolean);
           return `
             <button type="button" onclick="jumpToDailyDate('${dateStr}')"
               class="w-full text-left bg-white rounded-2xl p-3.5 border border-ivory-300 shadow-2xs hover:border-sage-400 transition space-y-2">
               <div class="flex items-center justify-between">
                 <span class="font-round font-bold text-sm text-sage-800">${fmt.slash}（${fmt.weekday}）</span>
-                <span class="text-[11px] font-bold bg-sage-100 text-sage-700 px-2.5 py-0.5 rounded-full">実施 ${names.length}種目</span>
+                <span class="text-[11px] font-bold bg-sage-100 text-sage-700 px-2.5 py-0.5 rounded-full">${labels.length}種目（計${totalReps}回）</span>
               </div>
-              ${names.length > 0 ? `
+              ${labels.length > 0 ? `
                 <div class="flex flex-wrap gap-1">
-                  ${names.map(n => `<span class="text-[11px] bg-ivory-100 text-sage-700 px-2 py-0.5 rounded-md">${escapeHtml(n)}</span>`).join('')}
+                  ${labels.map(n => `<span class="text-[11px] bg-ivory-100 text-sage-700 px-2 py-0.5 rounded-md">${escapeHtml(n)}</span>`).join('')}
                 </div>
               ` : ''}
               ${log.changes && log.changes.trim() ? `
@@ -1659,4 +1937,5 @@
     });
   </script>
 </body>
+
 </html>
