@@ -21,11 +21,11 @@
               200: '#C7D8CE',
               300: '#A1BEB0',
               400: '#789E8C',
-              500: '#58816E',
-              600: '#446757',
-              700: '#375347',
-              800: '#2E433A',
-              900: '#263831',
+              500: '#4A7C59',
+              600: '#3D684B',
+              700: '#31533C',
+              800: '#274230',
+              900: '#1E3325',
             },
             ivory: {
               50: '#FDFCFA',
@@ -49,10 +49,9 @@
   <style>
     body {
       background-color: #F9F6F0;
-      color: #2E433A;
+      color: #274230;
       -webkit-tap-highlight-color: transparent;
     }
-    /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -83,21 +82,20 @@
 
   <!-- Header -->
   <header class="sticky top-0 z-30 bg-ivory-50/95 backdrop-blur-md border-b border-ivory-300 shadow-xs">
-    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-2xl bg-sage-500 text-white flex items-center justify-center shadow-sm">
-          <!-- Leaf / Sparkle SVG -->
+    <div class="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-2xl bg-sage-500 text-white flex items-center justify-center shadow-sm shrink-0">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
             <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
           </svg>
         </div>
-        <div>
-          <h1 class="font-round font-bold text-base sm:text-lg text-sage-800 leading-tight">美姿勢エクササイズ記録</h1>
-          <p class="text-[11px] text-sage-500">毎日の小さな変化を積み重ねよう</p>
+        <div class="min-w-0">
+          <h1 class="font-round font-bold text-base sm:text-lg text-sage-800 leading-tight truncate">美姿勢エクササイズ記録</h1>
+          <p class="text-[11px] text-sage-500 truncate">毎日の小さな変化を積み重ねよう</p>
         </div>
       </div>
-      <div id="header-streak-badge" class="bg-sage-100 text-sage-700 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 border border-sage-200">
+      <div id="header-streak-badge" class="bg-sage-100 text-sage-700 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1 border border-sage-200 whitespace-nowrap shrink-0">
         <span>記録日数:</span>
         <span id="total-recorded-days" class="text-sage-800 text-sm">0</span>
         <span>日</span>
@@ -116,22 +114,22 @@
       <!-- Date Selector Card -->
       <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-ivory-300">
         <div class="flex items-center justify-between gap-2">
-          <button type="button" onclick="changeDate(-1)" class="p-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 active:scale-95 text-sage-700 transition" aria-label="前日">
+          <button type="button" onclick="changeDate(-1)" class="p-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 active:scale-95 text-sage-700 transition shrink-0" aria-label="前日">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
 
-          <div class="flex-1 flex flex-col items-center justify-center relative">
-            <div class="flex items-center gap-2">
-              <input type="date" id="daily-date-picker" onchange="onDatePickerChange(this.value)" class="font-round font-bold text-lg text-sage-800 bg-transparent border-none focus:outline-none cursor-pointer text-center" />
-              <span id="daily-weekday-label" class="text-sm font-bold text-sage-600 bg-sage-100 px-2 py-0.5 rounded-lg"></span>
+          <div class="flex-1 flex flex-col items-center justify-center min-w-0">
+            <div class="flex items-center justify-center gap-1.5 flex-wrap">
+              <input type="date" id="daily-date-picker" onchange="onDatePickerChange(this.value)" class="font-round font-bold text-base sm:text-lg text-sage-800 bg-ivory-50 border border-ivory-300 rounded-lg px-2 py-0.5 focus:outline-none focus:ring-2 focus:ring-sage-400 cursor-pointer text-center" />
+              <span id="daily-weekday-label" class="text-xs sm:text-sm font-bold text-sage-700 bg-sage-100 px-2 py-0.5 rounded-lg whitespace-nowrap">(日)</span>
             </div>
             <div class="flex items-center gap-2 mt-1">
-              <span id="daily-record-status" class="text-[11px] font-medium text-sage-500"></span>
-              <button type="button" id="btn-go-today" onclick="goToToday()" class="hidden text-[11px] font-bold text-terracotta-500 underline px-1.5 py-0.5">今日へ戻る</button>
+              <span id="daily-record-status" class="text-[11px] font-medium text-sage-500">未記録</span>
+              <button type="button" id="btn-go-today" onclick="goToToday()" class="hidden text-[11px] font-bold text-terracotta-500 underline px-1.5 py-0.5 whitespace-nowrap">今日へ戻る</button>
             </div>
           </div>
 
-          <button type="button" onclick="changeDate(1)" class="p-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 active:scale-95 text-sage-700 transition" aria-label="翌日">
+          <button type="button" onclick="changeDate(1)" class="p-2.5 rounded-xl bg-ivory-100 hover:bg-ivory-200 active:scale-95 text-sage-700 transition shrink-0" aria-label="翌日">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
         </div>
@@ -139,7 +137,7 @@
 
       <!-- Month Selector & Goal Banner -->
       <div class="space-y-2.5">
-        <div class="flex items-center justify-between gap-2 overflow-x-auto pb-1" id="daily-month-tabs">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1" id="daily-month-tabs">
           <!-- Month pills rendered by JS -->
         </div>
 
@@ -158,35 +156,41 @@
         </div>
       </div>
 
-      <!-- Checked Summary Pill -->
-      <div class="flex items-center justify-between bg-white px-4 py-2.5 rounded-2xl border border-ivory-300 shadow-2xs">
-        <span class="text-xs font-bold text-sage-700">この日にチェックした種目</span>
-        <div class="flex items-center gap-2">
-          <span class="font-round font-bold text-base text-sage-600"><span id="daily-checked-count">0</span> 件（延べ <span id="daily-total-reps">0</span> 回）</span>
-          <button type="button" onclick="clearTodayChecks()" class="text-[11px] text-gray-400 hover:text-red-500 underline ml-1">クリア</button>
+      <!-- Checked Summary Pill (Mobile-safe single line layout) -->
+      <div class="flex items-center justify-between gap-2 bg-white px-3.5 py-2.5 rounded-2xl border border-ivory-300 shadow-2xs">
+        <span class="text-xs font-bold text-sage-700 whitespace-nowrap">チェック済み</span>
+        <div class="flex items-center gap-2.5 whitespace-nowrap">
+          <span class="font-round font-bold text-sm sm:text-base text-sage-600">
+            <span id="daily-checked-count">0</span>件（延べ<span id="daily-total-reps">0</span>回）
+          </span>
+          <button type="button" onclick="clearTodayChecks()" class="text-[11px] font-bold text-gray-500 hover:text-red-500 bg-ivory-100 hover:bg-red-50 px-2.5 py-1 rounded-lg transition whitespace-nowrap">
+            クリア
+          </button>
         </div>
       </div>
 
-      <!-- Stale / Haven't Done Lately Reminder Banner -->
+      <!-- Stale Reminder Banner ("最近していない項目") -->
       <div id="stale-reminder-card" class="bg-ivory-50 border border-terracotta-400/50 rounded-2xl p-3.5 shadow-2xs space-y-2.5">
         <div class="flex items-center justify-between gap-2">
-          <button type="button" onclick="toggleStaleReminder()" class="flex items-center gap-1.5 text-left font-round font-bold text-xs sm:text-sm text-sage-800">
-            <span>🌿</span>
-            <span>最近やっていないですよー！</span>
-            <span id="stale-reminder-count" class="text-[11px] font-bold bg-terracotta-400/20 text-terracotta-500 px-2 py-0.5 rounded-full">0件</span>
+          <button type="button" onclick="toggleStaleReminder()" class="flex items-center gap-1.5 text-left font-round font-bold text-xs sm:text-sm text-sage-800 min-w-0">
+            <span class="shrink-0">🌿</span>
+            <span class="truncate">最近していない項目</span>
+            <span id="stale-reminder-count" class="text-[11px] font-bold bg-terracotta-400/20 text-terracotta-500 px-2 py-0.5 rounded-full whitespace-nowrap shrink-0">0件</span>
           </button>
           <div class="flex items-center gap-1.5 shrink-0">
-            <label for="stale-days-select" class="text-[10px] text-sage-600">基準:</label>
+            <label for="stale-days-select" class="text-[10px] text-sage-600 whitespace-nowrap">基準:</label>
             <select id="stale-days-select" onchange="onStaleDaysChange(this.value)" class="text-[11px] font-bold bg-white border border-ivory-300 rounded-lg px-1.5 py-1 text-sage-800 focus:outline-none focus:ring-1 focus:ring-sage-400">
               <option value="3">3日以上</option>
               <option value="5">5日以上</option>
               <option value="7" selected>7日以上</option>
               <option value="14">14日以上</option>
             </select>
-            <svg id="stale-reminder-chevron" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sage-600 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            <button type="button" onclick="toggleStaleReminder()" class="p-0.5" aria-label="開閉">
+              <svg id="stale-reminder-chevron" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sage-600 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
           </div>
         </div>
-        <div id="stale-reminder-body" class="space-y-2 pt-1 border-t border-ivory-200">
+        <div id="stale-reminder-body" class="space-y-2 pt-1.5 border-t border-ivory-200">
           <!-- Rendered by JS -->
         </div>
       </div>
@@ -203,7 +207,7 @@
             <span>✍️</span>
             <span>身体の変化・日報メモ</span>
           </h2>
-          <span class="text-[11px] text-sage-500 bg-sage-50 px-2 py-0.5 rounded-full">自動保存中</span>
+          <span class="text-[11px] text-sage-500 bg-sage-50 px-2 py-0.5 rounded-full whitespace-nowrap">自動保存中</span>
         </div>
 
         <div>
@@ -223,9 +227,9 @@
 
       <!-- Daily Report Preview & Copy Action -->
       <div class="bg-sage-50 rounded-2xl p-4 border border-sage-200 space-y-3">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold text-sage-800">📋 投稿用「日報」プレビュー</span>
-          <button type="button" onclick="copyDailyReport()" class="bg-sage-600 hover:bg-sage-700 active:scale-95 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5 transition">
+          <button type="button" onclick="copyDailyReport()" class="bg-sage-500 hover:bg-sage-600 active:scale-95 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             <span>日報をコピー</span>
           </button>
@@ -242,21 +246,21 @@
 
       <!-- Period Selector -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-ivory-300 space-y-3">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <h2 class="font-round font-bold text-base text-sage-800 flex items-center gap-1.5">
             <span>📅</span>
             <span>集計期間を選択</span>
           </h2>
-          <button type="button" onclick="resetWeeklyRangeToLast7Days()" class="text-xs font-bold text-sage-600 bg-sage-100 hover:bg-sage-200 px-2.5 py-1 rounded-lg transition">直近7日間に戻す</button>
+          <button type="button" onclick="resetWeeklyRangeToLast7Days()" class="text-xs font-bold text-sage-600 bg-sage-100 hover:bg-sage-200 px-2.5 py-1 rounded-lg transition whitespace-nowrap">直近7日間に戻す</button>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] font-bold text-sage-600 mb-1">開始日</label>
-            <input type="date" id="weekly-start-date" onchange="updateWeeklySummary()" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 px-3 py-2 text-sm font-bold text-sage-800 focus:outline-none focus:ring-2 focus:ring-sage-400" />
+            <input type="date" id="weekly-start-date" onchange="updateWeeklySummary()" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 px-2.5 py-2 text-xs sm:text-sm font-bold text-sage-800 focus:outline-none focus:ring-2 focus:ring-sage-400" />
           </div>
           <div>
             <label class="block text-[11px] font-bold text-sage-600 mb-1">終了日</label>
-            <input type="date" id="weekly-end-date" onchange="updateWeeklySummary()" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 px-3 py-2 text-sm font-bold text-sage-800 focus:outline-none focus:ring-2 focus:ring-sage-400" />
+            <input type="date" id="weekly-end-date" onchange="updateWeeklySummary()" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 px-2.5 py-2 text-xs sm:text-sm font-bold text-sage-800 focus:outline-none focus:ring-2 focus:ring-sage-400" />
           </div>
         </div>
       </div>
@@ -265,14 +269,14 @@
       <div class="bg-sage-50 rounded-2xl p-4 border border-sage-200 space-y-3">
         <div class="flex items-center justify-between">
           <h3 class="font-round font-bold text-sm text-sage-800">✨ この期間の記録まとめ（参考）</h3>
-          <span id="weekly-active-days-badge" class="text-xs font-bold bg-white text-sage-700 px-2.5 py-0.5 rounded-full border border-sage-200">実施 0日</span>
+          <span id="weekly-active-days-badge" class="text-xs font-bold bg-white text-sage-700 px-2.5 py-0.5 rounded-full border border-sage-200 whitespace-nowrap">記録 0日</span>
         </div>
 
         <!-- Exercise Ranking / List -->
         <div class="bg-white rounded-xl p-3 border border-sage-100 space-y-2">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-sage-700">実施したエクササイズ</span>
-            <button type="button" onclick="insertExercisesToWeekly()" class="text-[11px] font-bold text-sage-600 bg-sage-100 hover:bg-sage-200 px-2.5 py-1 rounded-lg transition">
+            <button type="button" onclick="insertExercisesToWeekly()" class="text-[11px] font-bold text-sage-600 bg-sage-100 hover:bg-sage-200 px-2.5 py-1 rounded-lg transition whitespace-nowrap">
               ＋ ❸できたことに引用
             </button>
           </div>
@@ -283,9 +287,9 @@
 
         <!-- Daily Changes List -->
         <div class="bg-white rounded-xl p-3 border border-sage-100 space-y-2">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-sage-700">日々の身体の変化メモ</span>
-            <button type="button" onclick="insertChangesToWeekly()" class="text-[11px] font-bold text-sage-600 bg-sage-100 hover:bg-sage-200 px-2.5 py-1 rounded-lg transition">
+            <button type="button" onclick="insertChangesToWeekly()" class="text-[11px] font-bold text-sage-600 bg-sage-100 hover:bg-sage-200 px-2.5 py-1 rounded-lg transition whitespace-nowrap">
               ＋ ❹変化・気づきに引用
             </button>
           </div>
@@ -297,12 +301,11 @@
 
       <!-- Weekly Report Form -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-ivory-300 space-y-4">
-        <div class="flex items-center justify-between border-b border-ivory-200 pb-2">
+        <div class="flex items-center justify-between border-b border-ivory-200 pb-2 gap-2">
           <h2 class="font-round font-bold text-base text-sage-800">📝 週報テンプレート入力</h2>
-          <span class="text-[11px] text-sage-500">❶❷は次回も引き継がれます</span>
+          <span class="text-[11px] text-sage-500 whitespace-nowrap">❶❷は次回も引き継がれます</span>
         </div>
 
-        <!-- 1. 6ヶ月後の目標 -->
         <div>
           <label for="weekly-goal-6m" class="block text-xs font-bold text-sage-800 mb-1">
             ❶ 6ヶ月後の目標
@@ -310,7 +313,6 @@
           <textarea id="weekly-goal-6m" rows="2" oninput="saveWeeklyData()" placeholder="例：猫背と巻き肩を改善して、好きな服を自信を持って着こなせる姿勢になる！" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 p-3 text-sm text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white"></textarea>
         </div>
 
-        <!-- 2. 今月の目標 -->
         <div>
           <label for="weekly-goal-month" class="block text-xs font-bold text-sage-800 mb-0.5">
             ❷ 今月の目標
@@ -319,7 +321,6 @@
           <textarea id="weekly-goal-month" rows="2" oninput="saveWeeklyData()" placeholder="例：毎日1つ以上隙間トレーニングを実践する（週5日以上達成！）" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 p-3 text-sm text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white"></textarea>
         </div>
 
-        <!-- 3. 今週できたこと -->
         <div>
           <label for="weekly-done" class="block text-xs font-bold text-sage-800 mb-0.5">
             ❸ 今週できたこと
@@ -328,7 +329,6 @@
           <textarea id="weekly-done" rows="4" oninput="saveWeeklyData()" placeholder="・串団子と骨盤コロコロを毎日続けられた&#10;・デスクワーク中に気づいたら姿勢を正せた" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 p-3 text-sm text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white"></textarea>
         </div>
 
-        <!-- 4. 今週の変化・気づき -->
         <div>
           <label for="weekly-changes" class="block text-xs font-bold text-sage-800 mb-0.5">
             ❹ 今週の変化・気づき
@@ -337,7 +337,6 @@
           <textarea id="weekly-changes" rows="4" oninput="saveWeeklyData()" placeholder="・夕方になっても肩こりが前より楽になった&#10;・少しの時間でも自分の身体に向き合うと気分がスッキリする" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 p-3 text-sm text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white"></textarea>
         </div>
 
-        <!-- 5. 最後に、自分に最高の褒め言葉を！ -->
         <div>
           <label for="weekly-praise" class="block text-xs font-bold text-sage-800 mb-1">
             ❺ 最後に、自分に最高の褒め言葉を！
@@ -348,9 +347,9 @@
 
       <!-- Weekly Report Preview & Copy -->
       <div class="bg-sage-50 rounded-2xl p-4 border border-sage-200 space-y-3">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold text-sage-800">📋 投稿用「週報」プレビュー</span>
-          <button type="button" onclick="copyWeeklyReport()" class="bg-terracotta-500 hover:bg-terracotta-400 active:scale-95 text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-sm flex items-center gap-1.5 transition">
+          <button type="button" onclick="copyWeeklyReport()" class="bg-terracotta-500 hover:bg-terracotta-400 active:scale-95 text-white font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-1.5 transition whitespace-nowrap">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             <span>週報をコピー</span>
           </button>
@@ -377,7 +376,6 @@
           </button>
         </div>
 
-        <!-- Day of week headers -->
         <div class="grid grid-cols-7 text-center text-[11px] font-bold text-sage-500 mb-1.5">
           <div class="text-terracotta-500">日</div>
           <div>月</div>
@@ -388,7 +386,6 @@
           <div class="text-sage-600">土</div>
         </div>
 
-        <!-- Calendar Grid -->
         <div id="history-calendar-grid" class="grid grid-cols-7 gap-1 text-center">
           <!-- Populated by JS -->
         </div>
@@ -416,12 +413,12 @@
 
       <!-- Month Management Header -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-ivory-300 space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="font-round font-bold text-base text-sage-800">📚 講座メニューの追加・編集</h2>
-            <p class="text-xs text-sage-500 mt-0.5">3ヶ月目以降の追加や種目のカスタマイズができます</p>
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="font-round font-bold text-base text-sage-800">📚 講座メニューの追加・削除</h2>
+            <p class="text-xs text-sage-500 mt-0.5">3ヶ月目以降の追加や、不要な種目の削除ができます</p>
           </div>
-          <button type="button" onclick="openAddMonthModal()" class="bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs flex items-center gap-1">
+          <button type="button" onclick="openAddMonthModal()" class="bg-sage-500 hover:bg-sage-600 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs flex items-center gap-1 whitespace-nowrap shrink-0">
             <span>＋ 月を追加</span>
           </button>
         </div>
@@ -433,9 +430,9 @@
 
         <!-- Edit Month Goals -->
         <div class="bg-ivory-50 rounded-xl p-3 border border-ivory-300 space-y-2">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-sage-700">🎯 この月の目標リスト</span>
-            <button type="button" onclick="addGoalToSelectedMonth()" class="text-[11px] font-bold text-sage-600 bg-white border border-sage-200 px-2 py-0.5 rounded-lg">＋ 目標を追加</button>
+            <button type="button" onclick="addGoalToSelectedMonth()" class="text-[11px] font-bold text-sage-600 bg-white border border-sage-200 px-2.5 py-1 rounded-lg whitespace-nowrap">＋ 目標を追加</button>
           </div>
           <div id="settings-goals-list" class="space-y-1.5">
             <!-- Populated by JS -->
@@ -450,22 +447,40 @@
         <button type="button" onclick="addStepToSelectedMonth()" class="w-full py-2.5 rounded-xl border-2 border-dashed border-sage-300 text-sage-600 hover:bg-sage-50 font-bold text-xs transition">
           ＋ 新しいSTEPブロックを追加
         </button>
+
+        <!-- Restore Default Curriculum -->
+        <div class="pt-2 border-t border-ivory-200 flex items-center justify-between gap-2">
+          <span class="text-[11px] text-sage-600">誤って削除した種目を元に戻したいとき</span>
+          <button type="button" onclick="confirmRestoreDefaultCurriculum()" class="text-[11px] font-bold text-terracotta-500 bg-terracotta-400/10 hover:bg-terracotta-400/20 px-3 py-1.5 rounded-lg transition whitespace-nowrap">
+            初期メニューを復元する
+          </button>
+        </div>
       </div>
 
-      <!-- Data Backup & Restore -->
+      <!-- Data Backup & Restore (File + Text Copy/Paste for iPhone) -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-ivory-300 space-y-3">
-        <h2 class="font-round font-bold text-base text-sage-800">💾 データのバックアップ・復元</h2>
+        <h2 class="font-round font-bold text-base text-sage-800">💾 データのバックアップ・引き継ぎ</h2>
         <p class="text-xs text-sage-600 leading-relaxed">
-          記録データはすべてお使いのスマホ・ブラウザ内に自動保存されています。機種変更時や万が一の備えに、JSONファイルとして書き出し・読み込みが可能です。
+          ※iPhoneでは「ホーム画面のアイコン」と「Safariの通常タブ」で保存先が別になります。別画面へデータを移したいときは、下の「バックアップ文字をコピー」を使って復元できます。
         </p>
         <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button type="button" onclick="exportBackupJSON()" class="bg-sage-100 hover:bg-sage-200 text-sage-800 font-bold text-xs py-3 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
-            <span>📤</span>
-            <span>バックアップ保存</span>
+          <button type="button" onclick="copyBackupText()" class="bg-sage-100 hover:bg-sage-200 text-sage-800 font-bold text-xs py-3 px-2.5 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <span>📋</span>
+            <span>バックアップ文字コピー</span>
           </button>
-          <label class="bg-ivory-100 hover:bg-ivory-200 text-sage-800 font-bold text-xs py-3 px-3 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition border border-ivory-300">
+          <button type="button" onclick="openRestoreTextModal()" class="bg-ivory-100 hover:bg-ivory-200 text-sage-800 font-bold text-xs py-3 px-2.5 rounded-xl flex items-center justify-center gap-1.5 transition border border-ivory-300">
             <span>📥</span>
-            <span>データ復元</span>
+            <span>文字からデータ復元</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="exportBackupJSON()" class="bg-ivory-50 hover:bg-ivory-100 text-sage-700 font-bold text-xs py-2.5 px-2.5 rounded-xl flex items-center justify-center gap-1.5 transition border border-ivory-300">
+            <span>📤</span>
+            <span>ファイル保存(.json)</span>
+          </button>
+          <label class="bg-ivory-50 hover:bg-ivory-100 text-sage-700 font-bold text-xs py-2.5 px-2.5 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition border border-ivory-300">
+            <span>📂</span>
+            <span>ファイル復元(.json)</span>
             <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
           </label>
         </div>
@@ -500,23 +515,23 @@
     </div>
   </nav>
 
-  <!-- Custom Modal (Prompt / Input Dialog without window.prompt/alert) -->
+  <!-- Custom Modal (Prompt / Confirm Dialog without window.prompt/alert/confirm) -->
   <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-ivory-300 space-y-4 animate-fade-in">
       <h3 id="modal-title" class="font-round font-bold text-base text-sage-800">タイトル</h3>
-      <p id="modal-desc" class="text-xs text-sage-600 hidden"></p>
+      <p id="modal-desc" class="text-xs text-sage-600 leading-relaxed hidden"></p>
       <div id="modal-body" class="space-y-3">
         <!-- Dynamic inputs -->
       </div>
       <div class="flex items-center justify-end gap-2 pt-2">
         <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-gray-500 hover:bg-gray-100">キャンセル</button>
-        <button type="button" id="modal-confirm-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-sage-600 hover:bg-sage-700 text-white shadow-xs">保存する</button>
+        <button type="button" id="modal-confirm-btn" class="px-4 py-2 rounded-xl text-xs font-bold bg-sage-500 hover:bg-sage-600 text-white shadow-xs">決定する</button>
       </div>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2 w-max max-w-[90vw]">
     <div class="bg-sage-800 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
       <span>✅</span>
       <span id="toast-message">コピーしました！</span>
@@ -531,6 +546,12 @@
     // 1. INITIAL DEFAULT DATA (1ヶ月目・2ヶ月目)
     // ==========================================
     const STORAGE_KEY = 'posture_exercise_app_v1';
+    const LEGACY_KEYS = [
+      'posture_exercise_app_v1',
+      'posture_exercise_app',
+      'exercise_log_data',
+      'biseisei_exercise_log'
+    ];
 
     const DEFAULT_CURRICULUM = [
       {
@@ -680,10 +701,10 @@
     let goalBannerOpen = true;
     let staleReminderOpen = true;
     let historyYear = new Date().getFullYear();
-    let historyMonth = new Date().getMonth(); // 0-indexed
+    let historyMonth = new Date().getMonth();
 
     // ==========================================
-    // 3. UTILITIES & STORAGE
+    // 3. UTILITIES & SAFE STORAGE MIGRATION
     // ==========================================
     function getTodayStr() {
       const now = new Date();
@@ -694,87 +715,165 @@
     }
 
     function diffDaysBetweenDateStr(olderDateStr, newerDateStr) {
-      const [oy, om, od] = olderDateStr.split('-').map(Number);
-      const [ny, nm, nd] = newerDateStr.split('-').map(Number);
-      const utcOlder = Date.UTC(oy, om - 1, od);
-      const utcNewer = Date.UTC(ny, nm - 1, nd);
-      return Math.floor((utcNewer - utcOlder) / (1000 * 60 * 60 * 24));
+      try {
+        const [oy, om, od] = olderDateStr.split('-').map(Number);
+        const [ny, nm, nd] = newerDateStr.split('-').map(Number);
+        const utcOlder = Date.UTC(oy, om - 1, od);
+        const utcNewer = Date.UTC(ny, nm - 1, nd);
+        return Math.floor((utcNewer - utcOlder) / (1000 * 60 * 60 * 24));
+      } catch (e) {
+        return 0;
+      }
     }
 
     function formatDateWithWeekday(dateStr) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const dateObj = new Date(y, m - 1, d);
-      const weekdays = ['日', '月', '火', '水', '木', '金', '土'];
-      const w = weekdays[dateObj.getDay()];
-      return {
-        slash: `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}`,
-        weekday: w
-      };
+      try {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dateObj = new Date(y, m - 1, d);
+        const weekdays = ['日', '月', '火', '水', '木', '金', '土'];
+        const w = weekdays[dateObj.getDay()] || '';
+        return {
+          slash: `${y}/${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}`,
+          weekday: w
+        };
+      } catch (e) {
+        return { slash: dateStr, weekday: '' };
+      }
     }
 
+    // Safely normalize any legacy log format (boolean map, array, counts object, etc.)
     function normalizeDailyLog(log) {
-      const checkedIds = Array.isArray(log?.checkedIds) ? [...log.checkedIds] : [];
+      if (!log || typeof log !== 'object') {
+        return { checkedIds: [], counts: {}, changes: '', questions: '' };
+      }
+
+      const checkedIds = [];
       const counts = {};
-      if (log?.counts && typeof log.counts === 'object') {
-        Object.entries(log.counts).forEach(([id, c]) => {
-          const num = parseInt(c, 10);
-          if (!Number.isNaN(num) && num > 0) {
-            counts[id] = num;
+
+      // Case A: log.checkedIds is an array
+      if (Array.isArray(log.checkedIds)) {
+        log.checkedIds.forEach(id => {
+          if (typeof id === 'string' && !checkedIds.includes(id)) {
+            checkedIds.push(id);
+            counts[id] = 1;
           }
         });
       }
-      // Backward compatibility: ensure every checkedId has at least count 1
+
+      // Case B: log.checked or log.exercises is a boolean/number map { [id]: true | number }
+      const legacyMap = log.checked || log.exercises || log.items;
+      if (legacyMap && typeof legacyMap === 'object' && !Array.isArray(legacyMap)) {
+        Object.entries(legacyMap).forEach(([id, val]) => {
+          if (val === true) {
+            if (!checkedIds.includes(id)) checkedIds.push(id);
+            counts[id] = Math.max(1, counts[id] || 1);
+          } else if (typeof val === 'number' && val > 0) {
+            if (!checkedIds.includes(id)) checkedIds.push(id);
+            counts[id] = Math.floor(val);
+          }
+        });
+      }
+
+      // Case C: log.counts object { [id]: number | boolean }
+      if (log.counts && typeof log.counts === 'object') {
+        Object.entries(log.counts).forEach(([id, c]) => {
+          if (c === true) {
+            if (!checkedIds.includes(id)) checkedIds.push(id);
+            counts[id] = Math.max(1, counts[id] || 1);
+          } else {
+            const num = parseInt(c, 10);
+            if (!Number.isNaN(num) && num > 0) {
+              if (!checkedIds.includes(id)) checkedIds.push(id);
+              counts[id] = num;
+            }
+          }
+        });
+      }
+
+      // Ensure consistency between checkedIds and counts
       checkedIds.forEach(id => {
         if (!counts[id] || counts[id] < 1) {
           counts[id] = 1;
         }
       });
-      // Ensure counts entries are reflected in checkedIds
-      Object.keys(counts).forEach(id => {
-        if (!checkedIds.includes(id)) {
-          checkedIds.push(id);
-        }
-      });
+
       return {
         checkedIds,
         counts,
-        changes: log?.changes || '',
-        questions: log?.questions || ''
+        changes: typeof log.changes === 'string' ? log.changes : (typeof log.memo === 'string' ? log.memo : ''),
+        questions: typeof log.questions === 'string' ? log.questions : ''
       };
     }
 
+    function normalizeCurriculum(rawCurriculum) {
+      if (!Array.isArray(rawCurriculum) || rawCurriculum.length === 0) {
+        return JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
+      }
+      return rawCurriculum.map((m, mIdx) => ({
+        id: m.id || `month-${mIdx + 1}`,
+        title: m.title || `${mIdx + 1}ヶ月目`,
+        goals: Array.isArray(m.goals) ? m.goals.filter(g => typeof g === 'string') : [],
+        steps: Array.isArray(m.steps) ? m.steps.map((s, sIdx) => ({
+          id: s.id || `step-${mIdx + 1}-${sIdx + 1}`,
+          title: s.title || `STEP${mIdx + 1}-${sIdx + 1}`,
+          works: Array.isArray(s.works) ? s.works.filter(w => w && w.id && w.name) : [],
+          gaps: Array.isArray(s.gaps) ? s.gaps.filter(g => g && g.id && g.name) : []
+        })) : []
+      }));
+    }
+
     function loadState() {
+      let loadedData = null;
+
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          appState.curriculum = Array.isArray(parsed.curriculum) && parsed.curriculum.length > 0
-            ? parsed.curriculum
-            : JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
-          const rawLogs = parsed.dailyLogs || {};
+        for (const key of LEGACY_KEYS) {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              loadedData = parsed;
+              break;
+            }
+          }
+        }
+      } catch (e) {
+        console.error('Failed to read localStorage:', e);
+      }
+
+      if (loadedData) {
+        try {
+          appState.curriculum = normalizeCurriculum(loadedData.curriculum);
+          const rawLogs = loadedData.dailyLogs || loadedData.logs || {};
           const normalizedLogs = {};
-          Object.entries(rawLogs).forEach(([dateStr, log]) => {
-            normalizedLogs[dateStr] = normalizeDailyLog(log);
-          });
+          if (rawLogs && typeof rawLogs === 'object') {
+            Object.entries(rawLogs).forEach(([dateStr, log]) => {
+              if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+                normalizedLogs[dateStr] = normalizeDailyLog(log);
+              }
+            });
+          }
           appState.dailyLogs = normalizedLogs;
+
           appState.weeklyData = {
-            goal6m: parsed.weeklyData?.goal6m || '',
-            goalMonth: parsed.weeklyData?.goalMonth || '',
-            done: parsed.weeklyData?.done || '',
-            changes: parsed.weeklyData?.changes || '',
-            praise: parsed.weeklyData?.praise || ''
+            goal6m: loadedData.weeklyData?.goal6m || '',
+            goalMonth: loadedData.weeklyData?.goalMonth || '',
+            done: loadedData.weeklyData?.done || '',
+            changes: loadedData.weeklyData?.changes || '',
+            praise: loadedData.weeklyData?.praise || ''
           };
-          const savedDays = parseInt(parsed.preferences?.staleThresholdDays, 10);
+
+          const savedDays = parseInt(loadedData.preferences?.staleThresholdDays, 10);
           appState.preferences = {
             staleThresholdDays: [3, 5, 7, 14].includes(savedDays) ? savedDays : 7
           };
-        } else {
+        } catch (e) {
+          console.error('Failed to normalize loaded data:', e);
           appState.curriculum = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
         }
-      } catch (e) {
-        console.error('Failed to load state:', e);
+      } else {
         appState.curriculum = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
       }
+
       if (!appState.curriculum.some(m => m.id === selectedDailyMonthId)) {
         selectedDailyMonthId = appState.curriculum[0].id;
       }
@@ -793,17 +892,21 @@
     }
 
     function updateTotalRecordedDays() {
+      const el = document.getElementById('total-recorded-days');
+      if (!el) return;
       const count = Object.values(appState.dailyLogs).filter(log =>
         (log.checkedIds && log.checkedIds.length > 0) ||
         (log.changes && log.changes.trim() !== '') ||
         (log.questions && log.questions.trim() !== '')
       ).length;
-      document.getElementById('total-recorded-days').textContent = count;
+      el.textContent = count;
     }
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
-      document.getElementById('toast-message').textContent = msg;
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = msg;
       toast.classList.remove('opacity-0', '-translate-y-2');
       toast.classList.add('opacity-100', 'translate-y-0');
       clearTimeout(window._toastTimer);
@@ -828,7 +931,7 @@
 
     function escapeHtml(str) {
       if (!str) return '';
-      return str
+      return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
@@ -836,7 +939,6 @@
         .replace(/'/g, '&#039;');
     }
 
-    // Lookup exercise info by ID across entire curriculum
     function findExerciseById(id) {
       for (const month of appState.curriculum) {
         for (const step of month.steps) {
@@ -872,13 +974,12 @@
       return 0;
     }
 
-    // Find exercises that haven't been done for >= thresholdDays up to referenceDateStr
     function getStaleExercises(referenceDateStr, thresholdDays) {
       const allExercises = getAllExercisesWithMeta();
       const sortedDates = Object.keys(appState.dailyLogs)
         .filter(d => d <= referenceDateStr)
         .sort()
-        .reverse(); // newest first
+        .reverse();
 
       const staleItems = [];
 
@@ -896,7 +997,7 @@
             ...ex,
             lastDoneDate: null,
             daysElapsed: null,
-            statusLabel: 'まだ未実施'
+            statusLabel: '未実施'
           });
         } else {
           const elapsed = diffDaysBetweenDateStr(lastDoneDate, referenceDateStr);
@@ -912,7 +1013,6 @@
         }
       }
 
-      // Sort: never done first, then longest elapsed first
       staleItems.sort((a, b) => {
         if (a.daysElapsed === null && b.daysElapsed === null) return 0;
         if (a.daysElapsed === null) return -1;
@@ -1054,13 +1154,21 @@
     function clearTodayChecks() {
       const log = getOrCreateDailyLog(selectedDate);
       if (log.checkedIds.length === 0) return;
-      log.checkedIds = [];
-      log.counts = {};
-      saveState();
-      renderDailySteps();
-      renderStaleReminderBanner();
-      updateDailySummaryAndPreview();
-      showToast('この日のチェックをクリアしました');
+      openModal({
+        title: 'チェックをクリア',
+        desc: 'この日にチェックした種目と回数をすべて解除しますか？（メモは残ります）',
+        bodyHtml: '',
+        confirmText: 'クリアする',
+        onConfirm: () => {
+          log.checkedIds = [];
+          log.counts = {};
+          saveState();
+          renderDailySteps();
+          renderStaleReminderBanner();
+          updateDailySummaryAndPreview();
+          showToast('この日のチェックをクリアしました');
+        }
+      });
     }
 
     function toggleStaleReminder() {
@@ -1122,7 +1230,7 @@
       if (staleItems.length === 0) {
         bodyEl.innerHTML = `
           <p class="text-xs text-sage-700 py-1">
-            ✨ ${thresholdDays}日以上お休みしている種目はありません！素晴らしいペースです。
+            ✨ ${thresholdDays}日以上お休みしている項目はありません！素晴らしいペースです。
           </p>
         `;
         return;
@@ -1133,23 +1241,23 @@
 
       bodyEl.innerHTML = `
         <p class="text-[11px] text-sage-600">
-          ${thresholdDays}日以上やっていない種目や未実施の種目です。気になるものを1つ試してみませんか？
+          ${thresholdDays}日以上行っていない項目や未実施の項目です。
         </p>
         <div class="space-y-1.5">
           ${displayItems.map(item => `
             <div class="flex items-center justify-between gap-2 bg-white rounded-xl px-2.5 py-2 border border-ivory-200">
               <div class="min-w-0 flex-1">
                 <div class="text-xs font-bold text-sage-800 truncate">${escapeHtml(item.name)}</div>
-                <div class="text-[10px] text-terracotta-500 font-medium">${escapeHtml(item.stepTitle)}・${escapeHtml(item.statusLabel)}</div>
+                <div class="text-[10px] text-terracotta-500 font-medium truncate">${escapeHtml(item.stepTitle)}・${escapeHtml(item.statusLabel)}</div>
               </div>
               <button type="button" onclick="quickCheckStaleExercise('${item.id}', '${item.monthId}', '${item.stepId}')"
-                class="shrink-0 bg-sage-600 hover:bg-sage-700 active:scale-95 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition">
+                class="shrink-0 bg-sage-500 hover:bg-sage-600 active:scale-95 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition whitespace-nowrap">
                 ＋今日やる
               </button>
             </div>
           `).join('')}
         </div>
-        ${remaining > 0 ? `<p class="text-[10px] text-sage-500 text-right">ほか ${remaining} 件の種目があります</p>` : ''}
+        ${remaining > 0 ? `<p class="text-[10px] text-sage-500 text-right">ほか ${remaining} 件の項目があります</p>` : ''}
       `;
     }
 
@@ -1162,17 +1270,21 @@
     }
 
     function renderDailyView() {
-      // Date header
-      document.getElementById('daily-date-picker').value = selectedDate;
+      const picker = document.getElementById('daily-date-picker');
+      if (picker) picker.value = selectedDate;
+
       const fmt = formatDateWithWeekday(selectedDate);
-      document.getElementById('daily-weekday-label').textContent = `(${fmt.weekday})`;
+      const weekdayEl = document.getElementById('daily-weekday-label');
+      if (weekdayEl) weekdayEl.textContent = `(${fmt.weekday})`;
 
       const isToday = selectedDate === getTodayStr();
       const btnToday = document.getElementById('btn-go-today');
-      if (isToday) {
-        btnToday.classList.add('hidden');
-      } else {
-        btnToday.classList.remove('hidden');
+      if (btnToday) {
+        if (isToday) {
+          btnToday.classList.add('hidden');
+        } else {
+          btnToday.classList.remove('hidden');
+        }
       }
 
       // Month tabs
@@ -1181,9 +1293,9 @@
         const active = m.id === selectedDailyMonthId;
         return `
           <button type="button" onclick="selectDailyMonth('${m.id}')"
-            class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition ${
+            class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0 ${
               active
-                ? 'bg-sage-600 text-white shadow-xs'
+                ? 'bg-sage-500 text-white shadow-xs'
                 : 'bg-white text-sage-700 border border-ivory-300 hover:bg-sage-50'
             }">
             ${escapeHtml(m.title)}
@@ -1191,7 +1303,7 @@
         `;
       }).join('') + `
         <button type="button" onclick="switchTab('settings')"
-          class="px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-ivory-100 text-sage-600 border border-dashed border-sage-300 hover:bg-sage-50 transition">
+          class="px-3 py-2 rounded-full text-xs font-bold whitespace-nowrap bg-ivory-100 text-sage-600 border border-dashed border-sage-300 hover:bg-sage-50 transition shrink-0">
           ＋ 月を追加
         </button>
       `;
@@ -1216,45 +1328,6 @@
       updateDailySummaryAndPreview();
     }
 
-    function renderDailySteps() {
-      const currentMonth = appState.curriculum.find(m => m.id === selectedDailyMonthId) || appState.curriculum[0];
-      const log = getOrCreateDailyLog(selectedDate);
-      const checkedSet = new Set(log.checkedIds || []);
-      const container = document.getElementById('daily-steps-container');
-
-      container.innerHTML = currentMonth.steps.map(step => {
-        const isOpen = openStepIds.has(step.id);
-        const totalInStep = step.works.length + step.gaps.length;
-        const checkedInStep = [...step.works, ...step.gaps].filter(i => checkedSet.has(i.id)).length;
-
-        const worksHtml = step.works.length > 0 ? `
-          <div class="space-y-1.5">
-            <div class="text-[11px] font-bold text-sage-600 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-sage-500"></span>
-              <span>ワーク・動画</span>
-            </div>
-            <div class="space-y-1.5">
-              ${step.works.map(item => renderExerciseCheckItem(item, checkedSet.has(item.id))).join('')}
-            </div>
-          </div>
-        ` : '';
-
-        const gapsHtml = step.gaps.length > 0 ? `
-          <div class="space-y-1.5 ${step.works.length > 0 ? 'pt-2 border-t border-ivory-200' : ''}">
-            <div class="text-[11px] font-bold text-terracotta-500 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-terracotta-400"></span>
-              <span>隙間トレーニング</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-              ${step.gaps.map(item => renderExerciseCheckItem(item, checkedSet.has(item.id))).join('')}
-            </div>
-          </div>
-        ` : '';
-
-        const emptyHtml = totalInStep === 0 ? `
-          <p class="text-xs text-gray-400 py-1">種目が登録されていません。「メニュー編集」から追加できます。</p>
-        ` : '';
-
     function renderExerciseCheckItem(item, count) {
       const isChecked = count > 0;
       return `
@@ -1266,30 +1339,88 @@
           <button type="button" onclick="toggleExerciseCheck('${item.id}')"
             class="flex-1 text-left flex items-start gap-2.5 active:scale-[0.99] min-w-0">
             <span class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition ${
-              isChecked ? 'bg-sage-600 text-white' : 'bg-white border-2 border-sage-300'
+              isChecked ? 'bg-sage-500 text-white' : 'bg-white border-2 border-sage-300'
             }">
               ${isChecked ? '<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
             </span>
-            <span class="text-xs sm:text-sm font-medium leading-snug ${isChecked ? 'font-bold text-sage-800' : ''}">${escapeHtml(item.name)}</span>
+            <span class="text-xs sm:text-sm font-medium leading-snug break-words ${isChecked ? 'font-bold text-sage-800' : ''}">${escapeHtml(item.name)}</span>
           </button>
 
           <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
             ${isChecked ? `
               <button type="button" onclick="adjustExerciseCount(event, '${item.id}', -1)"
-                class="w-6 h-6 rounded-lg bg-white border border-sage-300 text-sage-700 hover:bg-sage-100 active:scale-95 flex items-center justify-center text-xs font-bold"
+                class="w-7 h-7 rounded-lg bg-white border border-sage-300 text-sage-700 hover:bg-sage-100 active:scale-95 flex items-center justify-center text-xs font-bold"
                 aria-label="回数を減らす">－</button>
-              <span class="min-w-[2.2rem] text-center font-round font-bold text-xs text-white bg-sage-600 px-1.5 py-0.5 rounded-full">×${count}</span>
+              <span class="min-w-[2.3rem] text-center font-round font-bold text-xs text-white bg-sage-500 px-1.5 py-1 rounded-full whitespace-nowrap">×${count}</span>
               <button type="button" onclick="adjustExerciseCount(event, '${item.id}', 1)"
-                class="w-6 h-6 rounded-lg bg-sage-600 text-white hover:bg-sage-700 active:scale-95 flex items-center justify-center text-xs font-bold"
+                class="w-7 h-7 rounded-lg bg-sage-500 text-white hover:bg-sage-600 active:scale-95 flex items-center justify-center text-xs font-bold"
                 aria-label="回数を増やす">＋</button>
             ` : `
               <button type="button" onclick="adjustExerciseCount(event, '${item.id}', 1)"
-                class="px-2 py-1 rounded-lg bg-white border border-ivory-300 text-sage-600 hover:bg-sage-50 active:scale-95 text-[11px] font-bold"
+                class="px-2.5 py-1 rounded-lg bg-white border border-ivory-300 text-sage-600 hover:bg-sage-50 active:scale-95 text-[11px] font-bold whitespace-nowrap"
                 aria-label="1回記録する">＋1回</button>
             `}
           </div>
         </div>
       `;
+    }
+
+    function renderDailySteps() {
+      const currentMonth = appState.curriculum.find(m => m.id === selectedDailyMonthId) || appState.curriculum[0];
+      const log = getOrCreateDailyLog(selectedDate);
+      const container = document.getElementById('daily-steps-container');
+
+      container.innerHTML = currentMonth.steps.map(step => {
+        const isOpen = openStepIds.has(step.id);
+        const totalInStep = step.works.length + step.gaps.length;
+        const checkedInStep = [...step.works, ...step.gaps].filter(i => getExerciseCountForDate(selectedDate, i.id) > 0).length;
+
+        const worksHtml = step.works.length > 0 ? `
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold text-sage-600 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-sage-500"></span>
+              <span>ワーク・動画</span>
+            </div>
+            <div class="space-y-1.5">
+              ${step.works.map(item => renderExerciseCheckItem(item, getExerciseCountForDate(selectedDate, item.id))).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        const gapsHtml = step.gaps.length > 0 ? `
+          <div class="space-y-1.5 ${step.works.length > 0 ? 'pt-2.5 border-t border-ivory-200' : ''}">
+            <div class="text-[11px] font-bold text-terracotta-500 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-terracotta-400"></span>
+              <span>隙間トレーニング</span>
+            </div>
+            <div class="space-y-1.5">
+              ${step.gaps.map(item => renderExerciseCheckItem(item, getExerciseCountForDate(selectedDate, item.id))).join('')}
+            </div>
+          </div>
+        ` : '';
+
+        const emptyHtml = totalInStep === 0 ? `
+          <p class="text-xs text-gray-400 py-1">種目が登録されていません。「メニュー編集」から追加できます。</p>
+        ` : '';
+
+        return `
+          <div class="bg-white rounded-2xl border border-ivory-300 shadow-2xs overflow-hidden">
+            <button type="button" onclick="toggleStepAccordion('${step.id}')"
+              class="w-full px-4 py-3 flex items-center justify-between bg-white hover:bg-ivory-50/70 transition">
+              <div class="flex items-center gap-2">
+                <span class="font-round font-bold text-sm text-sage-800">${escapeHtml(step.title)}</span>
+                ${checkedInStep > 0 ? `<span class="text-[11px] font-bold bg-sage-100 text-sage-700 px-2 py-0.5 rounded-full whitespace-nowrap">${checkedInStep}件実施</span>` : ''}
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sage-500 transition-transform ${isOpen ? '' : '-rotate-90'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="${isOpen ? 'block' : 'hidden'} px-3.5 pb-3.5 pt-1 space-y-2.5 border-t border-ivory-100">
+              ${worksHtml}
+              ${gapsHtml}
+              ${emptyHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function updateDailySummaryAndPreview() {
@@ -1385,8 +1516,8 @@
     function getWeeklyAggregatedData() {
       const startStr = document.getElementById('weekly-start-date').value;
       const endStr = document.getElementById('weekly-end-date').value;
-      const exerciseCounts = {}; // id -> total repetitions in period
-      const dailyNotes = []; // { dateStr, text }
+      const exerciseCounts = {};
+      const dailyNotes = [];
       let activeDays = 0;
 
       if (startStr && endStr && startStr <= endStr) {
@@ -1425,9 +1556,9 @@
       const exBox = document.getElementById('weekly-exercise-summary');
       if (sortedExercises.length > 0) {
         exBox.innerHTML = sortedExercises.map(item => `
-          <div class="flex items-center justify-between py-0.5 border-b border-ivory-100 last:border-none">
-            <span>・[${escapeHtml(item.info.stepTitle)}] ${escapeHtml(item.info.name)}</span>
-            <span class="font-bold text-sage-600 shrink-0 ml-2">${item.count}回</span>
+          <div class="flex items-center justify-between py-0.5 border-b border-ivory-100 last:border-none gap-2">
+            <span class="truncate">・[${escapeHtml(item.info.stepTitle)}] ${escapeHtml(item.info.name)}</span>
+            <span class="font-bold text-sage-600 shrink-0 whitespace-nowrap">${item.count}回</span>
           </div>
         `).join('');
       } else {
@@ -1595,7 +1726,7 @@
             } ${isToday ? 'ring-2 ring-terracotta-400' : ''}">
             <span class="text-xs">${day}</span>
             <div class="flex items-center gap-0.5 mt-0.5 h-2">
-              ${exCount > 0 ? `<span class="w-1.5 h-1.5 rounded-full bg-sage-600"></span>` : ''}
+              ${exCount > 0 ? `<span class="w-1.5 h-1.5 rounded-full bg-sage-500"></span>` : ''}
               ${hasNote ? `<span class="w-1.5 h-1.5 rounded-full bg-terracotta-400"></span>` : ''}
             </div>
           </button>
@@ -1603,7 +1734,6 @@
       }
       grid.innerHTML = cellsHtml;
 
-      // Timeline list (newest first)
       const timelineEl = document.getElementById('history-timeline-list');
       if (recordedInMonth.length === 0) {
         timelineEl.innerHTML = `
@@ -1626,9 +1756,9 @@
           return `
             <button type="button" onclick="jumpToDailyDate('${dateStr}')"
               class="w-full text-left bg-white rounded-2xl p-3.5 border border-ivory-300 shadow-2xs hover:border-sage-400 transition space-y-2">
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <span class="font-round font-bold text-sm text-sage-800">${fmt.slash}（${fmt.weekday}）</span>
-                <span class="text-[11px] font-bold bg-sage-100 text-sage-700 px-2.5 py-0.5 rounded-full">${labels.length}種目（計${totalReps}回）</span>
+                <span class="text-[11px] font-bold bg-sage-100 text-sage-700 px-2.5 py-0.5 rounded-full whitespace-nowrap">${labels.length}種目（計${totalReps}回）</span>
               </div>
               ${labels.length > 0 ? `
                 <div class="flex flex-wrap gap-1">
@@ -1653,8 +1783,8 @@
         const active = m.id === selectedSettingsMonthId;
         return `
           <button type="button" onclick="selectSettingsMonth('${m.id}')"
-            class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
-              active ? 'bg-sage-600 text-white' : 'bg-ivory-100 text-sage-700 hover:bg-ivory-200'
+            class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition shrink-0 ${
+              active ? 'bg-sage-500 text-white' : 'bg-ivory-100 text-sage-700 hover:bg-ivory-200'
             }">
             ${escapeHtml(m.title)}
           </button>
@@ -1666,9 +1796,9 @@
       // Goals editor
       const goalsList = document.getElementById('settings-goals-list');
       goalsList.innerHTML = (month.goals || []).map((g, idx) => `
-        <div class="flex items-center gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-ivory-200">
+        <div class="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-ivory-200">
           <span class="text-xs text-sage-800 flex-1">${escapeHtml(g)}</span>
-          <button type="button" onclick="deleteMonthGoal(${idx})" class="text-gray-400 hover:text-red-500 text-xs px-1" aria-label="削除">✕</button>
+          <button type="button" onclick="deleteMonthGoal(${idx})" class="text-[11px] font-bold text-red-500 bg-red-50 hover:bg-red-100 px-2 py-0.5 rounded whitespace-nowrap">削除</button>
         </div>
       `).join('') || `<p class="text-[11px] text-gray-400">目標は未登録です</p>`;
 
@@ -1676,20 +1806,20 @@
       const stepsEditor = document.getElementById('settings-steps-editor');
       stepsEditor.innerHTML = month.steps.map(step => `
         <div class="bg-ivory-50 rounded-xl p-3 border border-ivory-300 space-y-2.5">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <span class="font-round font-bold text-sm text-sage-800">${escapeHtml(step.title)}</span>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="openAddExerciseModal('${step.id}', 'works')" class="text-[11px] font-bold bg-sage-600 text-white px-2 py-1 rounded-lg">＋ワーク</button>
-              <button type="button" onclick="openAddExerciseModal('${step.id}', 'gaps')" class="text-[11px] font-bold bg-terracotta-500 text-white px-2 py-1 rounded-lg">＋隙間トレ</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="openAddExerciseModal('${step.id}', 'works')" class="text-[11px] font-bold bg-sage-500 text-white px-2.5 py-1 rounded-lg whitespace-nowrap">＋ワーク</button>
+              <button type="button" onclick="openAddExerciseModal('${step.id}', 'gaps')" class="text-[11px] font-bold bg-terracotta-500 text-white px-2.5 py-1 rounded-lg whitespace-nowrap">＋隙間トレ</button>
             </div>
           </div>
 
-          <div class="space-y-1">
+          <div class="space-y-1.5">
             <div class="text-[10px] font-bold text-sage-600">ワーク・動画</div>
             ${step.works.map(w => renderSettingsExerciseRow(step.id, 'works', w)).join('') || `<p class="text-[11px] text-gray-400 pl-1">なし</p>`}
           </div>
 
-          <div class="space-y-1">
+          <div class="space-y-1.5">
             <div class="text-[10px] font-bold text-terracotta-500">隙間トレーニング</div>
             ${step.gaps.map(g => renderSettingsExerciseRow(step.id, 'gaps', g)).join('') || `<p class="text-[11px] text-gray-400 pl-1">なし</p>`}
           </div>
@@ -1699,11 +1829,11 @@
 
     function renderSettingsExerciseRow(stepId, category, item) {
       return `
-        <div class="flex items-center justify-between bg-white px-2.5 py-1.5 rounded-lg border border-ivory-200 text-xs">
-          <span class="text-sage-800 flex-1 pr-2">${escapeHtml(item.name)}</span>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="openEditExerciseModal('${stepId}', '${category}', '${item.id}')" class="text-sage-600 hover:underline font-bold text-[11px]">編集</button>
-            <button type="button" onclick="deleteExerciseItem('${stepId}', '${category}', '${item.id}')" class="text-gray-400 hover:text-red-500 text-xs">✕</button>
+        <div class="flex items-center justify-between gap-2 bg-white px-2.5 py-2 rounded-lg border border-ivory-200 text-xs">
+          <span class="text-sage-800 flex-1 break-words leading-snug">${escapeHtml(item.name)}</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="openEditExerciseModal('${stepId}', '${category}', '${item.id}')" class="text-sage-700 bg-sage-50 hover:bg-sage-100 font-bold text-[11px] px-2 py-1 rounded-md whitespace-nowrap">編集</button>
+            <button type="button" onclick="confirmDeleteExerciseItem('${stepId}', '${category}', '${item.id}')" class="text-red-600 bg-red-50 hover:bg-red-100 font-bold text-[11px] px-2 py-1 rounded-md whitespace-nowrap">削除</button>
           </div>
         </div>
       `;
@@ -1715,7 +1845,7 @@
     }
 
     // Modal Helper
-    function openModal({ title, desc, bodyHtml, onConfirm }) {
+    function openModal({ title, desc, bodyHtml, confirmText, confirmStyle, onConfirm }) {
       document.getElementById('modal-title').textContent = title;
       const descEl = document.getElementById('modal-desc');
       if (desc) {
@@ -1724,8 +1854,14 @@
       } else {
         descEl.classList.add('hidden');
       }
-      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('modal-body').innerHTML = bodyHtml || '';
       const confirmBtn = document.getElementById('modal-confirm-btn');
+      confirmBtn.textContent = confirmText || '保存する';
+      if (confirmStyle === 'danger') {
+        confirmBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-red-500 hover:bg-red-600 text-white shadow-xs';
+      } else {
+        confirmBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-sage-500 hover:bg-sage-600 text-white shadow-xs';
+      }
       confirmBtn.onclick = () => {
         onConfirm();
         closeModal();
@@ -1801,6 +1937,7 @@
         month.goals.splice(idx, 1);
         saveState();
         renderSettingsView();
+        showToast('目標を削除しました');
       }
     }
 
@@ -1878,18 +2015,82 @@
       });
     }
 
-    function deleteExerciseItem(stepId, category, itemId) {
+    function confirmDeleteExerciseItem(stepId, category, itemId) {
       const month = appState.curriculum.find(m => m.id === selectedSettingsMonthId);
       const step = month?.steps.find(s => s.id === stepId);
-      if (step) {
-        step[category] = step[category].filter(i => i.id !== itemId);
-        saveState();
-        renderSettingsView();
-        showToast('種目を削除しました');
-      }
+      const item = step?.[category].find(i => i.id === itemId);
+      if (!item) return;
+
+      openModal({
+        title: 'エクササイズを削除',
+        desc: `「${item.name}」をメニュー一覧から削除しますか？`,
+        confirmText: '削除する',
+        confirmStyle: 'danger',
+        onConfirm: () => {
+          step[category] = step[category].filter(i => i.id !== itemId);
+          saveState();
+          renderSettingsView();
+          showToast('エクササイズを削除しました');
+        }
+      });
     }
 
-    // JSON Backup & Restore
+    function confirmRestoreDefaultCurriculum() {
+      openModal({
+        title: '初期メニューを復元',
+        desc: '1ヶ月目・2ヶ月目の初期エクササイズ一覧を元に戻しますか？（※日々の記録メモやチェック履歴は消えません）',
+        confirmText: '復元する',
+        onConfirm: () => {
+          appState.curriculum = JSON.parse(JSON.stringify(DEFAULT_CURRICULUM));
+          selectedDailyMonthId = appState.curriculum[0].id;
+          selectedSettingsMonthId = appState.curriculum[0].id;
+          saveState();
+          renderSettingsView();
+          showToast('初期メニューを復元しました');
+        }
+      });
+    }
+
+    // Text & JSON Backup / Restore
+    function copyBackupText() {
+      const dataStr = JSON.stringify(appState);
+      copyTextToClipboard(dataStr, 'バックアップ用テキストをコピーしました！メモ等に貼り付けて保管できます');
+    }
+
+    function openRestoreTextModal() {
+      openModal({
+        title: 'バックアップ文字から復元',
+        desc: 'コピーしておいたバックアップ用テキストを下の枠に貼り付けて「復元する」を押してください。',
+        confirmText: '復元する',
+        bodyHtml: `
+          <textarea id="modal-restore-json" rows="4" placeholder='{"curriculum":...}' class="w-full rounded-xl border border-ivory-300 p-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage-400"></textarea>
+        `,
+        onConfirm: () => {
+          const raw = document.getElementById('modal-restore-json').value.trim();
+          if (!raw) return;
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.curriculum) && typeof parsed.dailyLogs === 'object') {
+              appState.curriculum = normalizeCurriculum(parsed.curriculum);
+              const normalizedLogs = {};
+              Object.entries(parsed.dailyLogs).forEach(([k, v]) => {
+                normalizedLogs[k] = normalizeDailyLog(v);
+              });
+              appState.dailyLogs = normalizedLogs;
+              if (parsed.weeklyData) appState.weeklyData = parsed.weeklyData;
+              saveState();
+              renderSettingsView();
+              showToast('データを復元しました！');
+            } else {
+              showToast('テキストの形式が正しくありません');
+            }
+          } catch (e) {
+            showToast('復元に失敗しました。文字が途切れていないか確認してください');
+          }
+        }
+      });
+    }
+
     function exportBackupJSON() {
       const dataStr = JSON.stringify(appState, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
@@ -1912,7 +2113,13 @@
         try {
           const parsed = JSON.parse(e.target.result);
           if (parsed && Array.isArray(parsed.curriculum) && typeof parsed.dailyLogs === 'object') {
-            appState = parsed;
+            appState.curriculum = normalizeCurriculum(parsed.curriculum);
+            const normalizedLogs = {};
+            Object.entries(parsed.dailyLogs).forEach(([k, v]) => {
+              normalizedLogs[k] = normalizeDailyLog(v);
+            });
+            appState.dailyLogs = normalizedLogs;
+            if (parsed.weeklyData) appState.weeklyData = parsed.weeklyData;
             saveState();
             renderSettingsView();
             showToast('バックアップデータを復元しました！');
@@ -1930,12 +2137,21 @@
     // ==========================================
     // 9. INITIALIZATION
     // ==========================================
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      updateTotalRecordedDays();
-      renderDailyView();
-    });
+    function initApp() {
+      try {
+        loadState();
+        updateTotalRecordedDays();
+        renderDailyView();
+      } catch (e) {
+        console.error('Initialization error:', e);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
-
 </html>
