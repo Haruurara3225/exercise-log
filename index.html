@@ -240,7 +240,55 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- TAB 2: 週報作成                            -->
+    <!-- TAB 2: ポイントまとめ（GL/PL指導メモ）      -->
+    <!-- ========================================== -->
+    <section id="tab-notes" class="hidden space-y-4 animate-fade-in">
+
+      <!-- Header & New Note / Custom Exercise Action -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-ivory-300 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <h2 class="font-round font-bold text-base text-sage-800 flex items-center gap-1.5">
+              <span>📝</span>
+              <span>エクササイズのポイントまとめ</span>
+            </h2>
+            <p class="text-[11px] text-sage-500 mt-0.5 leading-relaxed">GL・PLで指導されたフォームや呼吸の意識を種目ごとに記録できます</p>
+          </div>
+          <button type="button" onclick="openAddCoachingNoteModal()" class="bg-sage-500 hover:bg-sage-600 active:scale-95 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs flex items-center gap-1 whitespace-nowrap shrink-0">
+            <span>＋ メモを追加</span>
+          </button>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="space-y-2 pt-1 border-t border-ivory-200">
+          <div class="relative">
+            <input type="text" id="notes-search-input" oninput="renderNotesView()" placeholder="種目名やメモ内容で検索（例：キャット、骨盤）" class="w-full rounded-xl bg-ivory-50 border border-ivory-300 pl-8 pr-3 py-2 text-xs text-sage-900 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white" />
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-sage-400 absolute left-2.5 top-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5" id="notes-type-filters">
+              <button type="button" onclick="setNotesFilterType('ALL')" data-filter="ALL" class="notes-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-sage-500 text-white transition">すべて</button>
+              <button type="button" onclick="setNotesFilterType('GL')" data-filter="GL" class="notes-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-ivory-100 text-sage-700 hover:bg-ivory-200 transition">GL</button>
+              <button type="button" onclick="setNotesFilterType('PL')" data-filter="PL" class="notes-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-ivory-100 text-sage-700 hover:bg-ivory-200 transition">PL</button>
+              <button type="button" onclick="setNotesFilterType('OTHER')" data-filter="OTHER" class="notes-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-ivory-100 text-sage-700 hover:bg-ivory-200 transition">その他</button>
+            </div>
+            <button type="button" onclick="openSubmissionCopyModal()" class="text-[11px] font-bold text-terracotta-500 bg-terracotta-400/15 hover:bg-terracotta-400/25 px-2.5 py-1 rounded-lg transition whitespace-nowrap">
+              📋 提出用に書き出し
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coaching Notes List by Exercise -->
+      <div id="notes-list-container" class="space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 3: 週報作成                            -->
     <!-- ========================================== -->
     <section id="tab-weekly" class="hidden space-y-4 animate-fade-in">
 
@@ -492,32 +540,37 @@
 
   <!-- Bottom Navigation Bar -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-ivory-300 nav-safe-pb shadow-lg">
-    <div class="max-w-2xl mx-auto grid grid-cols-4 h-16">
-      <button type="button" onclick="switchTab('daily')" id="nav-daily" class="flex flex-col items-center justify-center gap-1 text-sage-600 font-bold transition">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 h-16">
+      <button type="button" onclick="switchTab('daily')" id="nav-daily" class="flex flex-col items-center justify-center gap-1 text-sage-600 font-bold transition px-0.5">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        <span class="text-[11px]">今日の記録</span>
+        <span class="text-[10px] sm:text-[11px] whitespace-nowrap">今日の記録</span>
       </button>
 
-      <button type="button" onclick="switchTab('weekly')" id="nav-weekly" class="flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition">
+      <button type="button" onclick="switchTab('notes')" id="nav-notes" class="flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition px-0.5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span class="text-[10px] sm:text-[11px] whitespace-nowrap">ポイント</span>
+      </button>
+
+      <button type="button" onclick="switchTab('weekly')" id="nav-weekly" class="flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition px-0.5">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-        <span class="text-[11px]">週報作成</span>
+        <span class="text-[10px] sm:text-[11px] whitespace-nowrap">週報作成</span>
       </button>
 
-      <button type="button" onclick="switchTab('history')" id="nav-history" class="flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition">
+      <button type="button" onclick="switchTab('history')" id="nav-history" class="flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition px-0.5">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span class="text-[11px]">振り返り</span>
+        <span class="text-[10px] sm:text-[11px] whitespace-nowrap">振り返り</span>
       </button>
 
-      <button type="button" onclick="switchTab('settings')" id="nav-settings" class="flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition">
+      <button type="button" onclick="switchTab('settings')" id="nav-settings" class="flex flex-col items-center justify-center gap-1 text-gray-400 font-medium transition px-0.5">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        <span class="text-[11px]">メニュー編集</span>
+        <span class="text-[10px] sm:text-[11px] whitespace-nowrap">メニュー編集</span>
       </button>
     </div>
   </nav>
 
   <!-- Custom Modal (Prompt / Confirm Dialog without window.prompt/alert/confirm) -->
-  <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-ivory-300 space-y-4 animate-fade-in">
+  <div id="custom-modal" class="fixed inset-0 z-50 hidden bg-black/40 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-ivory-300 space-y-4 animate-fade-in my-auto max-h-[90vh] overflow-y-auto">
       <h3 id="modal-title" class="font-round font-bold text-base text-sage-800">タイトル</h3>
       <p id="modal-desc" class="text-xs text-sage-600 leading-relaxed hidden"></p>
       <div id="modal-body" class="space-y-3">
@@ -680,6 +733,7 @@
     let appState = {
       curriculum: [],
       dailyLogs: {}, // { 'YYYY-MM-DD': { checkedIds: [], counts: { [id]: number }, changes: '', questions: '' } }
+      coachingNotes: {}, // { [exerciseId]: [ { id, lessonType: 'GL'|'PL'|'OTHER', lessonDate: 'YYYY-MM-DD', sessionLabel: '', content: '', updatedAt } ] }
       weeklyData: {
         goal6m: '',
         goalMonth: '',
@@ -698,6 +752,8 @@
     let selectedDailyMonthId = 'month-1';
     let selectedSettingsMonthId = 'month-1';
     let openStepIds = new Set(['step-1-1', 'step-1-2', 'step-1-3', 'step-1-4', 'step-2-1', 'step-2-2', 'step-2-3', 'step-2-4']);
+    let openDailyNoteExerciseIds = new Set();
+    let notesFilterType = 'ALL';
     let goalBannerOpen = true;
     let staleReminderOpen = true;
     let historyYear = new Date().getFullYear();
@@ -854,6 +910,8 @@
           }
           appState.dailyLogs = normalizedLogs;
 
+          appState.coachingNotes = normalizeCoachingNotes(loadedData.coachingNotes);
+
           appState.weeklyData = {
             goal6m: loadedData.weeklyData?.goal6m || '',
             goalMonth: loadedData.weeklyData?.goalMonth || '',
@@ -880,6 +938,29 @@
       if (!appState.curriculum.some(m => m.id === selectedSettingsMonthId)) {
         selectedSettingsMonthId = appState.curriculum[0].id;
       }
+    }
+
+    function normalizeCoachingNotes(rawNotes) {
+      if (!rawNotes || typeof rawNotes !== 'object') return {};
+      const result = {};
+      Object.entries(rawNotes).forEach(([exId, entries]) => {
+        if (Array.isArray(entries)) {
+          const validEntries = entries
+            .filter(item => item && typeof item === 'object' && typeof item.content === 'string')
+            .map((item, idx) => ({
+              id: item.id || `note-${Date.now()}-${idx}`,
+              lessonType: ['GL', 'PL', 'OTHER'].includes(item.lessonType) ? item.lessonType : 'GL',
+              lessonDate: typeof item.lessonDate === 'string' ? item.lessonDate : '',
+              sessionLabel: typeof item.sessionLabel === 'string' ? item.sessionLabel : '',
+              content: item.content,
+              updatedAt: item.updatedAt || Date.now()
+            }));
+          if (validEntries.length > 0) {
+            result[exId] = validEntries;
+          }
+        }
+      });
+      return result;
     }
 
     function saveState() {
@@ -1028,9 +1109,10 @@
     // ==========================================
     function switchTab(tabName) {
       currentTab = tabName;
-      ['daily', 'weekly', 'history', 'settings'].forEach(t => {
+      ['daily', 'notes', 'weekly', 'history', 'settings'].forEach(t => {
         const sec = document.getElementById(`tab-${t}`);
         const nav = document.getElementById(`nav-${t}`);
+        if (!sec || !nav) return;
         if (t === tabName) {
           sec.classList.remove('hidden');
           nav.classList.remove('text-gray-400', 'font-medium');
@@ -1043,6 +1125,7 @@
       });
 
       if (tabName === 'daily') renderDailyView();
+      if (tabName === 'notes') renderNotesView();
       if (tabName === 'weekly') renderWeeklyView();
       if (tabName === 'history') renderHistoryView();
       if (tabName === 'settings') renderSettingsView();
@@ -1330,39 +1413,94 @@
 
     function renderExerciseCheckItem(item, count) {
       const isChecked = count > 0;
+      const notes = appState.coachingNotes?.[item.id] || [];
+      const hasNotes = notes.length > 0;
+      const isNoteOpen = openDailyNoteExerciseIds.has(item.id);
+
       return `
-        <div class="w-full p-2.5 rounded-xl border transition flex items-center justify-between gap-2 ${
+        <div class="w-full rounded-xl border transition overflow-hidden ${
           isChecked
             ? 'bg-sage-50 border-sage-400 text-sage-900 shadow-2xs'
-            : 'bg-ivory-50/60 border-ivory-200 text-sage-800 hover:bg-ivory-100'
+            : 'bg-ivory-50/60 border-ivory-200 text-sage-800'
         }">
-          <button type="button" onclick="toggleExerciseCheck('${item.id}')"
-            class="flex-1 text-left flex items-start gap-2.5 active:scale-[0.99] min-w-0">
-            <span class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition ${
-              isChecked ? 'bg-sage-500 text-white' : 'bg-white border-2 border-sage-300'
-            }">
+          <div class="p-2.5 flex items-center justify-between gap-2">
+            <!-- Check toggle box -->
+            <button type="button" onclick="toggleExerciseCheck('${item.id}')"
+              class="mt-0.5 w-5 h-5 rounded-md flex items-center justify-center shrink-0 transition active:scale-95 ${
+                isChecked ? 'bg-sage-500 text-white' : 'bg-white border-2 border-sage-300'
+              }" aria-label="実施チェック">
               ${isChecked ? '<svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
-            </span>
-            <span class="text-xs sm:text-sm font-medium leading-snug break-words ${isChecked ? 'font-bold text-sage-800' : ''}">${escapeHtml(item.name)}</span>
-          </button>
+            </button>
 
-          <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
-            ${isChecked ? `
-              <button type="button" onclick="adjustExerciseCount(event, '${item.id}', -1)"
-                class="w-7 h-7 rounded-lg bg-white border border-sage-300 text-sage-700 hover:bg-sage-100 active:scale-95 flex items-center justify-center text-xs font-bold"
-                aria-label="回数を減らす">－</button>
-              <span class="min-w-[2.3rem] text-center font-round font-bold text-xs text-white bg-sage-500 px-1.5 py-1 rounded-full whitespace-nowrap">×${count}</span>
-              <button type="button" onclick="adjustExerciseCount(event, '${item.id}', 1)"
-                class="w-7 h-7 rounded-lg bg-sage-500 text-white hover:bg-sage-600 active:scale-95 flex items-center justify-center text-xs font-bold"
-                aria-label="回数を増やす">＋</button>
-            ` : `
-              <button type="button" onclick="adjustExerciseCount(event, '${item.id}', 1)"
-                class="px-2.5 py-1 rounded-lg bg-white border border-ivory-300 text-sage-600 hover:bg-sage-50 active:scale-95 text-[11px] font-bold whitespace-nowrap"
-                aria-label="1回記録する">＋1回</button>
-            `}
+            <!-- Exercise Title: Tapping opens coaching notes if available, or toggles check if none -->
+            <button type="button" onclick="${hasNotes ? `toggleDailyExerciseNote('${item.id}')` : `toggleExerciseCheck('${item.id}')`}"
+              class="flex-1 text-left min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs sm:text-sm font-medium leading-snug break-words ${isChecked ? 'font-bold text-sage-800' : ''}">${escapeHtml(item.name)}</span>
+                ${hasNotes ? `
+                  <span class="inline-flex items-center gap-0.5 text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-terracotta-400/15 text-terracotta-500 whitespace-nowrap">
+                    <span>📝ポイント</span>
+                    <span>${notes.length > 1 ? notes.length : ''}</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 transition-transform ${isNoteOpen ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  </span>
+                ` : ''}
+              </div>
+            </button>
+
+            <!-- Counter controls -->
+            <div class="flex items-center gap-1 shrink-0" onclick="event.stopPropagation()">
+              ${isChecked ? `
+                <button type="button" onclick="adjustExerciseCount(event, '${item.id}', -1)"
+                  class="w-7 h-7 rounded-lg bg-white border border-sage-300 text-sage-700 hover:bg-sage-100 active:scale-95 flex items-center justify-center text-xs font-bold"
+                  aria-label="回数を減らす">－</button>
+                <span class="min-w-[2.3rem] text-center font-round font-bold text-xs text-white bg-sage-500 px-1.5 py-1 rounded-full whitespace-nowrap">×${count}</span>
+                <button type="button" onclick="adjustExerciseCount(event, '${item.id}', 1)"
+                  class="w-7 h-7 rounded-lg bg-sage-500 text-white hover:bg-sage-600 active:scale-95 flex items-center justify-center text-xs font-bold"
+                  aria-label="回数を増やす">＋</button>
+              ` : `
+                <button type="button" onclick="adjustExerciseCount(event, '${item.id}', 1)"
+                  class="px-2.5 py-1 rounded-lg bg-white border border-ivory-300 text-sage-600 hover:bg-sage-50 active:scale-95 text-[11px] font-bold whitespace-nowrap"
+                  aria-label="1回記録する">＋1回</button>
+              `}
+            </div>
           </div>
+
+          ${hasNotes && isNoteOpen ? `
+            <div class="px-3 pb-3 pt-2 bg-white/95 border-t border-ivory-200 space-y-2 animate-fade-in">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-sage-700">📌 指導ポイント・意識すること</span>
+                <button type="button" onclick="openAddCoachingNoteModal('${item.id}')" class="text-[10px] font-bold text-sage-600 bg-sage-100 hover:bg-sage-200 px-2 py-0.5 rounded-md whitespace-nowrap">
+                  ＋ メモ追記
+                </button>
+              </div>
+              <div class="space-y-2">
+                ${notes.map(n => `
+                  <div class="bg-ivory-50 rounded-xl p-2.5 border border-ivory-200 space-y-1">
+                    <div class="flex items-center justify-between gap-1.5 flex-wrap">
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        ${renderLessonTypeBadge(n.lessonType)}
+                        ${n.lessonDate ? `<span class="text-[10px] font-bold text-sage-600">${escapeHtml(n.lessonDate.replace(/-/g, '/'))}</span>` : ''}
+                        ${n.sessionLabel ? `<span class="text-[10px] font-medium bg-white px-1.5 py-0.5 rounded border border-ivory-300 text-sage-700">${escapeHtml(n.sessionLabel)}</span>` : ''}
+                      </div>
+                      <button type="button" onclick="openEditCoachingNoteModal('${item.id}', '${n.id}')" class="text-[10px] font-bold text-sage-600 hover:underline">編集</button>
+                    </div>
+                    <p class="text-xs text-sage-900 whitespace-pre-wrap leading-relaxed">${escapeHtml(n.content)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
         </div>
       `;
+    }
+
+    function toggleDailyExerciseNote(exerciseId) {
+      if (openDailyNoteExerciseIds.has(exerciseId)) {
+        openDailyNoteExerciseIds.delete(exerciseId);
+      } else {
+        openDailyNoteExerciseIds.add(exerciseId);
+      }
+      renderDailySteps();
     }
 
     function renderDailySteps() {
@@ -1482,7 +1620,495 @@
     }
 
     // ==========================================
-    // 6. TAB 2: WEEKLY REPORT
+    // 5.5. TAB 2: COACHING POINTS SUMMARY (GL/PL)
+    // ==========================================
+    function renderLessonTypeBadge(type) {
+      if (type === 'GL') {
+        return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-sage-500 text-white whitespace-nowrap">GL</span>`;
+      }
+      if (type === 'PL') {
+        return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-terracotta-500 text-white whitespace-nowrap">PL</span>`;
+      }
+      return `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-sage-200 text-sage-800 whitespace-nowrap">その他</span>`;
+    }
+
+    function setNotesFilterType(type) {
+      notesFilterType = type;
+      document.querySelectorAll('.notes-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === type) {
+          btn.className = 'notes-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-sage-500 text-white transition';
+        } else {
+          btn.className = 'notes-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-ivory-100 text-sage-700 hover:bg-ivory-200 transition';
+        }
+      });
+      renderNotesView();
+    }
+
+    function renderNotesView() {
+      const container = document.getElementById('notes-list-container');
+      if (!container) return;
+
+      const keyword = (document.getElementById('notes-search-input')?.value || '').trim().toLowerCase();
+      const allExercises = getAllExercisesWithMeta();
+      const cards = [];
+
+      // 1. Existing curriculum exercises that have notes
+      for (const ex of allExercises) {
+        const rawEntries = appState.coachingNotes?.[ex.id] || [];
+        if (rawEntries.length === 0) continue;
+
+        const filteredEntries = rawEntries.filter(entry => {
+          if (notesFilterType !== 'ALL' && entry.lessonType !== notesFilterType) return false;
+          if (!keyword) return true;
+          const matchName = ex.name.toLowerCase().includes(keyword);
+          const matchContent = entry.content.toLowerCase().includes(keyword);
+          const matchSession = (entry.sessionLabel || '').toLowerCase().includes(keyword);
+          return matchName || matchContent || matchSession;
+        });
+
+        if (filteredEntries.length > 0) {
+          cards.push({
+            exercise: ex,
+            entries: filteredEntries
+          });
+        }
+      }
+
+      // 2. Orphaned notes (if an exercise was deleted from curriculum but still had notes)
+      Object.entries(appState.coachingNotes || {}).forEach(([exId, rawEntries]) => {
+        if (allExercises.some(e => e.id === exId)) return;
+        if (!Array.isArray(rawEntries) || rawEntries.length === 0) return;
+
+        const filteredEntries = rawEntries.filter(entry => {
+          if (notesFilterType !== 'ALL' && entry.lessonType !== notesFilterType) return false;
+          if (!keyword) return true;
+          return entry.content.toLowerCase().includes(keyword) || (entry.sessionLabel || '').toLowerCase().includes(keyword);
+        });
+
+        if (filteredEntries.length > 0) {
+          cards.push({
+            exercise: {
+              id: exId,
+              name: '追加エクササイズ',
+              stepTitle: 'レッスン追加',
+              monthTitle: ''
+            },
+            entries: filteredEntries
+          });
+        }
+      });
+
+      if (cards.length === 0) {
+        const hasAnyNotes = Object.keys(appState.coachingNotes || {}).length > 0;
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 text-center border border-ivory-300 space-y-3">
+            <p class="text-xs text-sage-600 leading-relaxed">
+              ${hasAnyNotes
+                ? '条件に一致する指導メモが見つかりませんでした。検索ワードや絞り込みを変更してみてください。'
+                : 'まだ指導ポイントのメモがありません。<br>GL・PLで教わったフォームや意識することを登録しておくと、毎日の記録画面からもすぐ確認できます。'}
+            </p>
+            <button type="button" onclick="openAddCoachingNoteModal()" class="inline-flex items-center gap-1 bg-sage-500 hover:bg-sage-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs">
+              <span>＋ 最初の指導メモを追加する</span>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cards.map(({ exercise, entries }) => {
+        // Sort entries newest first by date/updatedAt
+        const sortedEntries = [...entries].sort((a, b) => {
+          if (a.lessonDate && b.lessonDate && a.lessonDate !== b.lessonDate) {
+            return b.lessonDate.localeCompare(a.lessonDate);
+          }
+          return (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
+
+        return `
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-ivory-300 space-y-3">
+            <div class="flex items-start justify-between gap-2 border-b border-ivory-200 pb-2.5">
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold text-sage-500">${escapeHtml(exercise.monthTitle ? `${exercise.monthTitle} / ${exercise.stepTitle}` : exercise.stepTitle)}</div>
+                <h3 class="font-round font-bold text-sm sm:text-base text-sage-800 break-words leading-snug mt-0.5">${escapeHtml(exercise.name)}</h3>
+              </div>
+              <button type="button" onclick="openAddCoachingNoteModal('${exercise.id}')"
+                class="shrink-0 text-[11px] font-bold text-sage-700 bg-sage-100 hover:bg-sage-200 px-2.5 py-1.5 rounded-lg transition whitespace-nowrap">
+                ＋ 追記
+              </button>
+            </div>
+
+            <div class="space-y-2.5">
+              ${sortedEntries.map(entry => `
+                <div class="bg-ivory-50 rounded-xl p-3 border border-ivory-200 space-y-2">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      ${renderLessonTypeBadge(entry.lessonType)}
+                      ${entry.lessonDate ? `<span class="text-xs font-bold text-sage-700">${escapeHtml(entry.lessonDate.replace(/-/g, '/'))}</span>` : ''}
+                      ${entry.sessionLabel ? `<span class="text-[11px] font-medium bg-white px-2 py-0.5 rounded-md border border-ivory-300 text-sage-700">${escapeHtml(entry.sessionLabel)}</span>` : ''}
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="openEditCoachingNoteModal('${exercise.id}', '${entry.id}')" class="text-[11px] font-bold text-sage-700 bg-white border border-ivory-300 hover:bg-sage-50 px-2 py-0.5 rounded-md">編集</button>
+                      <button type="button" onclick="confirmDeleteCoachingNote('${exercise.id}', '${entry.id}')" class="text-[11px] font-bold text-red-500 bg-red-50 hover:bg-red-100 px-2 py-0.5 rounded-md">削除</button>
+                    </div>
+                  </div>
+                  <p class="text-xs sm:text-sm text-sage-900 whitespace-pre-wrap leading-relaxed">${escapeHtml(entry.content)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function ensureCustomLessonStep(monthId) {
+      const targetMonth = appState.curriculum.find(m => m.id === monthId) || appState.curriculum[0];
+      if (!targetMonth) return null;
+      let customStep = targetMonth.steps.find(s => s.title === 'レッスン追加種目');
+      if (!customStep) {
+        customStep = {
+          id: 'step-custom-' + Date.now(),
+          title: 'レッスン追加種目',
+          works: [],
+          gaps: []
+        };
+        targetMonth.steps.push(customStep);
+        openStepIds.add(customStep.id);
+      }
+      return customStep;
+    }
+
+    function openAddCoachingNoteModal(preselectedExerciseId) {
+      const allExercises = getAllExercisesWithMeta();
+      const today = getTodayStr();
+      const isPreselected = !!preselectedExerciseId;
+
+      const exerciseOptionsHtml = allExercises.map(ex => `
+        <option value="${ex.id}" ${ex.id === preselectedExerciseId ? 'selected' : ''}>
+          [${escapeHtml(ex.monthTitle)}・${escapeHtml(ex.stepTitle)}] ${escapeHtml(ex.name)}
+        </option>
+      `).join('');
+
+      const monthOptionsHtml = appState.curriculum.map(m => `
+        <option value="${m.id}" ${m.id === selectedDailyMonthId ? 'selected' : ''}>${escapeHtml(m.title)}</option>
+      `).join('');
+
+      openModal({
+        title: isPreselected ? '指導ポイントメモを追加' : '新しい指導ポイントメモを追加',
+        desc: 'レッスンで指導された意識やフォームのポイントを記録します。',
+        confirmText: '保存する',
+        bodyHtml: `
+          <div class="space-y-3 text-left">
+            <div>
+              <label class="block text-xs font-bold text-sage-700 mb-1">対象エクササイズ</label>
+              <select id="modal-note-ex-select" onchange="toggleCustomExerciseFields(this.value)" class="w-full rounded-xl border border-ivory-300 bg-ivory-50 px-3 py-2 text-xs font-bold text-sage-800 focus:outline-none focus:ring-2 focus:ring-sage-400">
+                ${exerciseOptionsHtml}
+                <option value="__NEW_CUSTOM__" ${!isPreselected && allExercises.length === 0 ? 'selected' : ''}>＋ 講座メニューにない新しい種目を追加する</option>
+              </select>
+            </div>
+
+            <div id="modal-custom-ex-box" class="hidden bg-sage-50 p-3 rounded-xl border border-sage-200 space-y-2">
+              <div>
+                <label class="block text-[11px] font-bold text-sage-700 mb-1">新しいエクササイズ名</label>
+                <input id="modal-custom-ex-name" type="text" placeholder="例：四つん這い肩甲骨寄せ、壁天使" class="w-full rounded-lg border border-ivory-300 bg-white px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-sage-400" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-sage-700 mb-1">追加先の月</label>
+                  <select id="modal-custom-ex-month" class="w-full rounded-lg border border-ivory-300 bg-white px-2 py-1.5 text-xs">
+                    ${monthOptionsHtml}
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-sage-700 mb-1">分類</label>
+                  <select id="modal-custom-ex-cat" class="w-full rounded-lg border border-ivory-300 bg-white px-2 py-1.5 text-xs">
+                    <option value="gaps">隙間トレーニング</option>
+                    <option value="works">ワーク・動画</option>
+                  </select>
+                </div>
+              </div>
+              <p class="text-[10px] text-sage-600">※追加すると「今日の記録」でもチェック・回数記録できるようになります</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-bold text-sage-700 mb-1">レッスン区分</label>
+                <select id="modal-note-type" class="w-full rounded-xl border border-ivory-300 bg-ivory-50 px-2.5 py-2 text-xs font-bold text-sage-800">
+                  <option value="GL">GL（グループレッスン）</option>
+                  <option value="PL">PL（個人レッスン）</option>
+                  <option value="OTHER">その他・自主メモ</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-sage-700 mb-1">レッスン日</label>
+                <input id="modal-note-date" type="date" value="${today}" class="w-full rounded-xl border border-ivory-300 bg-ivory-50 px-2.5 py-2 text-xs font-bold text-sage-800" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-sage-700 mb-1">回次・月数ラベル（任意）</label>
+              <input id="modal-note-session" type="text" placeholder="例：1ヶ月目 GL第1回、PL第1回" class="w-full rounded-xl border border-ivory-300 bg-ivory-50 px-3 py-2 text-xs text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white" />
+              <div class="flex items-center gap-1.5 flex-wrap mt-1.5">
+                <button type="button" onclick="setModalSessionPreset('GL第1回')" class="text-[10px] bg-ivory-100 hover:bg-ivory-200 text-sage-700 px-2 py-0.5 rounded">GL第1回</button>
+                <button type="button" onclick="setModalSessionPreset('GL第2回')" class="text-[10px] bg-ivory-100 hover:bg-ivory-200 text-sage-700 px-2 py-0.5 rounded">GL第2回</button>
+                <button type="button" onclick="setModalSessionPreset('GL第3回')" class="text-[10px] bg-ivory-100 hover:bg-ivory-200 text-sage-700 px-2 py-0.5 rounded">GL第3回</button>
+                <button type="button" onclick="setModalSessionPreset('PL第1回')" class="text-[10px] bg-ivory-100 hover:bg-ivory-200 text-sage-700 px-2 py-0.5 rounded">PL第1回</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-sage-700 mb-1">指導ポイント（フォーム・呼吸・意識・注意点）</label>
+              <textarea id="modal-note-content" rows="5" placeholder="例：四つん這いで足の指は床に突き刺しておく。吐く息で骨盤後傾。手と足に力を入れる。目線は膝の方に向ける。" class="w-full rounded-xl border border-ivory-300 bg-ivory-50 p-2.5 text-xs text-sage-900 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:bg-white leading-relaxed"></textarea>
+            </div>
+          </div>
+        `,
+        onConfirm: () => {
+          let targetExId = document.getElementById('modal-note-ex-select').value;
+          const lessonType = document.getElementById('modal-note-type').value;
+          const lessonDate = document.getElementById('modal-note-date').value;
+          const sessionLabel = document.getElementById('modal-note-session').value.trim();
+          const content = document.getElementById('modal-note-content').value.trim();
+
+          if (!content) {
+            showToast('指導ポイントの本文を入力してください');
+            return;
+          }
+
+          if (targetExId === '__NEW_CUSTOM__') {
+            const customName = document.getElementById('modal-custom-ex-name').value.trim();
+            if (!customName) {
+              showToast('新しいエクササイズ名を入力してください');
+              return;
+            }
+            const monthId = document.getElementById('modal-custom-ex-month').value;
+            const cat = document.getElementById('modal-custom-ex-cat').value;
+            const step = ensureCustomLessonStep(monthId);
+            if (!step) return;
+
+            const newExId = 'ex-lesson-' + Date.now();
+            step[cat].push({
+              id: newExId,
+              name: customName
+            });
+            targetExId = newExId;
+          }
+
+          if (!appState.coachingNotes) appState.coachingNotes = {};
+          if (!appState.coachingNotes[targetExId]) appState.coachingNotes[targetExId] = [];
+
+          appState.coachingNotes[targetExId].push({
+            id: 'note-' + Date.now(),
+            lessonType,
+            lessonDate,
+            sessionLabel,
+            content,
+            updatedAt: Date.now()
+          });
+
+          openDailyNoteExerciseIds.add(targetExId);
+          saveState();
+          if (currentTab === 'notes') renderNotesView();
+          if (currentTab === 'daily') renderDailySteps();
+          showToast('指導ポイントを保存しました！');
+        }
+      });
+
+      // Initialize custom box visibility if needed
+      const selEl = document.getElementById('modal-note-ex-select');
+      if (selEl) toggleCustomExerciseFields(selEl.value);
+    }
+
+    function toggleCustomExerciseFields(val) {
+      const box = document.getElementById('modal-custom-ex-box');
+      if (!box) return;
+      if (val === '__NEW_CUSTOM__') {
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function setModalSessionPreset(text) {
+      const input = document.getElementById('modal-note-session');
+      if (input) input.value = text;
+    }
+
+    function openEditCoachingNoteModal(exerciseId, noteId) {
+      const entries = appState.coachingNotes?.[exerciseId] || [];
+      const entry = entries.find(n => n.id === noteId);
+      if (!entry) return;
+      const exInfo = findExerciseById(exerciseId);
+
+      openModal({
+        title: '指導ポイントを編集',
+        desc: exInfo ? `種目：${exInfo.name}` : '',
+        confirmText: '更新する',
+        bodyHtml: `
+          <div class="space-y-3 text-left">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-bold text-sage-700 mb-1">レッスン区分</label>
+                <select id="modal-edit-note-type" class="w-full rounded-xl border border-ivory-300 bg-ivory-50 px-2.5 py-2 text-xs font-bold text-sage-800">
+                  <option value="GL" ${entry.lessonType === 'GL' ? 'selected' : ''}>GL（グループレッスン）</option>
+                  <option value="PL" ${entry.lessonType === 'PL' ? 'selected' : ''}>PL（個人レッスン）</option>
+                  <option value="OTHER" ${entry.lessonType === 'OTHER' ? 'selected' : ''}>その他・自主メモ</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-sage-700 mb-1">レッスン日</label>
+                <input id="modal-edit-note-date" type="date" value="${escapeHtml(entry.lessonDate || '')}" class="w-full rounded-xl border border-ivory-300 bg-ivory-50 px-2.5 py-2 text-xs font-bold text-sage-800" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-sage-700 mb-1">回次・月数ラベル</label>
+              <input id="modal-edit-note-session" type="text" value="${escapeHtml(entry.sessionLabel || '')}" placeholder="例：1ヶ月目 GL第1回" class="w-full rounded-xl border border-ivory-300 bg-ivory-50 px-3 py-2 text-xs text-sage-900" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-sage-700 mb-1">指導ポイント</label>
+              <textarea id="modal-edit-note-content" rows="5" class="w-full rounded-xl border border-ivory-300 bg-ivory-50 p-2.5 text-xs text-sage-900 leading-relaxed">${escapeHtml(entry.content)}</textarea>
+            </div>
+          </div>
+        `,
+        onConfirm: () => {
+          const content = document.getElementById('modal-edit-note-content').value.trim();
+          if (!content) {
+            showToast('指導ポイントの本文を入力してください');
+            return;
+          }
+          entry.lessonType = document.getElementById('modal-edit-note-type').value;
+          entry.lessonDate = document.getElementById('modal-edit-note-date').value;
+          entry.sessionLabel = document.getElementById('modal-edit-note-session').value.trim();
+          entry.content = content;
+          entry.updatedAt = Date.now();
+
+          saveState();
+          if (currentTab === 'notes') renderNotesView();
+          if (currentTab === 'daily') renderDailySteps();
+          showToast('指導ポイントを更新しました');
+        }
+      });
+    }
+
+    function confirmDeleteCoachingNote(exerciseId, noteId) {
+      openModal({
+        title: '指導メモを削除',
+        desc: 'この指導ポイントのメモを削除しますか？',
+        confirmText: '削除する',
+        confirmStyle: 'danger',
+        onConfirm: () => {
+          if (appState.coachingNotes?.[exerciseId]) {
+            appState.coachingNotes[exerciseId] = appState.coachingNotes[exerciseId].filter(n => n.id !== noteId);
+            if (appState.coachingNotes[exerciseId].length === 0) {
+              delete appState.coachingNotes[exerciseId];
+            }
+          }
+          saveState();
+          if (currentTab === 'notes') renderNotesView();
+          if (currentTab === 'daily') renderDailySteps();
+          showToast('指導メモを削除しました');
+        }
+      });
+    }
+
+    function openSubmissionCopyModal() {
+      // Collect unique lesson dates/sessions for easy filtering
+      const allEntries = [];
+      Object.entries(appState.coachingNotes || {}).forEach(([exId, list]) => {
+        const exInfo = findExerciseById(exId);
+        const exName = exInfo ? exInfo.name : '追加エクササイズ';
+        list.forEach(item => {
+          allEntries.push({ exId, exName, ...item });
+        });
+      });
+
+      if (allEntries.length === 0) {
+        showToast('書き出せる指導メモがまだありません');
+        return;
+      }
+
+      // Unique dates sorted newest first
+      const uniqueDates = [...new Set(allEntries.map(e => e.lessonDate).filter(Boolean))].sort().reverse();
+
+      openModal({
+        title: '提出用にテキストを書き出し',
+        desc: '対象のレッスン日や区分を選ぶと、提出用のフォーマットでコピーできます。',
+        confirmText: 'コピーする',
+        bodyHtml: `
+          <div class="space-y-3 text-left">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-bold text-sage-700 mb-1">レッスン日</label>
+                <select id="modal-export-date" onchange="updateSubmissionPreview()" class="w-full rounded-xl border border-ivory-300 bg-ivory-50 px-2.5 py-2 text-xs font-bold text-sage-800">
+                  <option value="ALL">すべての日付</option>
+                  ${uniqueDates.map(d => `<option value="${d}">${d.replace(/-/g, '/')}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-sage-700 mb-1">区分</label>
+                <select id="modal-export-type" onchange="updateSubmissionPreview()" class="w-full rounded-xl border border-ivory-300 bg-ivory-50 px-2.5 py-2 text-xs font-bold text-sage-800">
+                  <option value="ALL">すべて（GL/PL）</option>
+                  <option value="GL">GLのみ</option>
+                  <option value="PL">PLのみ</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-sage-700 mb-1">書き出しプレビュー</label>
+              <pre id="modal-export-preview" class="bg-ivory-50 border border-ivory-300 rounded-xl p-3 text-xs text-sage-900 whitespace-pre-wrap font-sans max-h-52 overflow-y-auto leading-relaxed"></pre>
+            </div>
+          </div>
+        `,
+        onConfirm: () => {
+          const previewText = document.getElementById('modal-export-preview')?.textContent || '';
+          if (previewText) {
+            copyTextToClipboard(previewText, '提出用メモをコピーしました！');
+          }
+        }
+      });
+
+      updateSubmissionPreview();
+    }
+
+    function updateSubmissionPreview() {
+      const dateFilter = document.getElementById('modal-export-date')?.value || 'ALL';
+      const typeFilter = document.getElementById('modal-export-type')?.value || 'ALL';
+      const previewEl = document.getElementById('modal-export-preview');
+      if (!previewEl) return;
+
+      const matched = [];
+      Object.entries(appState.coachingNotes || {}).forEach(([exId, list]) => {
+        const exInfo = findExerciseById(exId);
+        const exName = exInfo ? exInfo.name : '追加エクササイズ';
+        list.forEach(item => {
+          if (dateFilter !== 'ALL' && item.lessonDate !== dateFilter) return;
+          if (typeFilter !== 'ALL' && item.lessonType !== typeFilter) return;
+          matched.push({ exName, ...item });
+        });
+      });
+
+      if (matched.length === 0) {
+        previewEl.textContent = '該当するメモがありません。';
+        return;
+      }
+
+      const headerParts = [];
+      if (dateFilter !== 'ALL') headerParts.push(dateFilter.replace(/-/g, '/'));
+      if (typeFilter !== 'ALL') headerParts.push(typeFilter);
+      const header = headerParts.length > 0 ? `【レッスン振り返り：${headerParts.join(' ')}】\n` : '【レッスン指導ポイントまとめ】\n';
+
+      const body = matched.map(m => {
+        const meta = [m.lessonType !== 'OTHER' ? m.lessonType : '', m.sessionLabel].filter(Boolean).join(' ');
+        const titleLine = meta ? `・${m.exName}（${meta}）` : `・${m.exName}`;
+        const indentedContent = m.content.split('\n').map(l => `　${l}`).join('\n');
+        return `${titleLine}\n${indentedContent}`;
+      }).join('\n\n');
+
+      previewEl.textContent = header + body;
+    }
+
+    // ==========================================
+    // 6. TAB 3: WEEKLY REPORT
     // ==========================================
     function resetWeeklyRangeToLast7Days() {
       const end = new Date();
@@ -2077,6 +2703,7 @@
                 normalizedLogs[k] = normalizeDailyLog(v);
               });
               appState.dailyLogs = normalizedLogs;
+              appState.coachingNotes = normalizeCoachingNotes(parsed.coachingNotes);
               if (parsed.weeklyData) appState.weeklyData = parsed.weeklyData;
               saveState();
               renderSettingsView();
@@ -2119,6 +2746,7 @@
               normalizedLogs[k] = normalizeDailyLog(v);
             });
             appState.dailyLogs = normalizedLogs;
+            appState.coachingNotes = normalizeCoachingNotes(parsed.coachingNotes);
             if (parsed.weeklyData) appState.weeklyData = parsed.weeklyData;
             saveState();
             renderSettingsView();
